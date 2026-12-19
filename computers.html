@@ -2,87 +2,34 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Alex's Technology and Projects</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Technology and Projects – Alexander Cabrales</title>
   <link rel="stylesheet" href="assets/stylesheets/main.css" />
-  <script defer src="js/include.js"></script>
-  <script defer src="js/navbar.js"></script>
-  <style>
-    html, body {
-      height: 100%;
-      margin: 0;
-      font-family: Arial, sans-serif;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .site-wrapper {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-    }
-
-    header {
-      background-color: #333;
-      color: white;
-      padding: 1em;
-      text-align: center;
-      font-size: 1.5em;
-    }
-
-    #showcase {
-      background-image: url('assets/images/showcase.jpg');
-      background-size: cover;
-      background-position: center;
-      background-color: #eee;
-      padding: 2em;
-      text-align: center;
-    }
-
-    #showcase h1 {
-      color: white;
-      -webkit-text-stroke: 2px black;
-    }
-
-    .container {
-      max-width: 1000px;
-      margin: auto;
-      padding: 2em;
-    }
-
-    ul {
-      list-style-type: disc;
-      margin-left: 2em;
-      line-height: 1.6;
-    }
-
-    a {
-      color: #005bbb;
-    }
-
-    a:hover {
-      text-decoration: underline;
-    }
-
-    h1, h2 {
-      color: #111;
-      margin-top: 1.5em;
-    }
-
-    footer {
-      background-color: #333;
-      color: white;
-      text-align: center;
-      padding: 1em;
-    }
-  </style>
+  <script src="js/navbar.js"></script>
 </head>
 <body>
 
   <div class="site-wrapper">
-    <header>Alex's Technology and Projects</header>
+    <header class="site-header">Alex's Technology and Projects</header>
 
-    <div data-include="navbar.html"></div>
+    <nav id="navbar" aria-label="Main">
+      <div class="nav-container">
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">&#9776;</button>
+        <ul class="nav-links" id="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="resume.html">Resume</a></li>
+          <li><a href="recommendation.html">Recommendations</a></li>
+          <li><a href="strengths.html">Strengths</a></li>
+          <li><a href="weaknessness.html">Weaknesses</a></li>
+          <li><a href="hobbies.html">Hobbies</a></li>
+          <li><a href="computers.html" aria-current="page">Alex's Technology and Projects</a></li>
+          <li><a href="goals.html">Personal and Career Goals</a></li>
+          <li><a href="personalwebsites.html">My Other Websites</a></li>
+          <li><a href="music.html">Music</a></li>
+          <li><a href="github.html">Github</a></li>
+        </ul>
+      </div>
+    </nav>
 
     <section id="showcase">
       <div class="container">
@@ -90,12 +37,12 @@
       </div>
     </section>
 
-    <div class="container">
+    <div class="container content">
       <section class="main">
-        <h1>Alex's Computer, Keyboard, Monitor, and Mouse Specs</h1>
+        <h2>Alex's Computer, Keyboard, Monitor, and Mouse Specs</h2>
         <p>Here's a list of computers, keyboards, and mice that I have and maintain in my possession:</p>
 
-        <h2>Computers</h2>
+        <h3>Computers</h3>
         <ul>
           <li>ASUS ROG GL551 Series GL551JW-DS71 15.6" Gaming Laptop</li>
           <li>CUSTOM PC BUILD <a href="https://pcpartpicker.com/list/MKPfjn">(2025 upgrade)</a></li>
@@ -107,7 +54,7 @@
           <li>iPhone 5s</li>
         </ul>
 
-        <h2>Keyboards</h2>
+        <h3>Keyboards</h3>
         <ul>
           <li>Logitech G710+ Mechanical Keyboard</li>
           <li>Logitech K200</li>
@@ -116,7 +63,7 @@
           <li>IBUYPOWER GKB100</li>
         </ul>
 
-        <h2>Monitors</h2>
+        <h3>Monitors</h3>
         <ul>
           <li>LG 22M38D-B - 22", Full HD, 60Hz</li>
           <li>ASUS VG248QE - 24", Full HD, 60Hz</li>
@@ -124,14 +71,14 @@
           <li>ELEMENT 19" - LED-LCD HDTV, 60Hz</li>
         </ul>
 
-        <h2>Mice</h2>
+        <h3>Mice</h3>
         <ul>
           <li>Logitech G203</li>
           <li>Razer DeathAdder 2013</li>
           <li>IBUYPOWER GMS5001</li>
         </ul>
 
-        <h1>Projects</h1>
+        <h2>Projects</h2>
         <ul>
           <li><a href="assets/images/firstproject_computer_website_alexC.pdf">First Computer Project</a></li>
           <li><a href="assets/images/secondproject_alexander_cabraleS_website_2018_computer.PDF">Second Computer Project</a></li>
@@ -146,9 +93,8 @@
     </div>
   </div>
 
-  <footer id="main-footer">
+  <footer class="site-footer">
     <p>Alexander Cabrales © 2026</p>
   </footer>
-
 </body>
 </html>

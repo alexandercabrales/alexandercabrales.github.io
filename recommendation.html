@@ -3,104 +3,46 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Recommendations | Alex Cabrales</title>
+  <title>Recommendations – Alexander Cabrales</title>
   <link rel="stylesheet" href="assets/stylesheets/main.css" />
-  <script defer src="js/include.js"></script>
-  <script defer src="js/navbar.js"></script>
-  <style>
-    html, body {
-      height: 100%;
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background-color: #f4f4f4;
-      color: #555;
-    }
-    .site-wrapper {
-      display: flex;
-      flex-direction: column;
-      min-height: 100vh;
-    }
-    header {
-      background-color: #333;
-      color: white;
-      padding: 1em;
-      text-align: center;
-      font-size: 1.5em;
-    }
-    #showcase {
-      background-image: url('assets/images/showcase.jpg');
-      background-size: cover;
-      background-position: center;
-      background-color: #eee;
-      padding: 2em;
-      text-align: center;
-      margin-bottom: 1em;
-    }
-    #showcase h1 {
-      color: white;
-      -webkit-text-stroke: 2px black;
-    }
-    .main {
-      max-width: 900px;
-      margin: auto;
-      padding: 1em 2em 2em;
-      flex: 1;
-    }
-    ul.recommendation-list {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-    }
-    ul.recommendation-list li {
-      margin: 1em 0;
-    }
-    ul.recommendation-list a {
-      font-size: 1.1em;
-      color: #0044cc;
-      text-decoration: none;
-      background-color: #f2f2f2;
-      padding: 0.5em 1em;
-      border-radius: 5px;
-      display: inline-block;
-      max-width: 100%;
-      overflow-wrap: break-word;
-      transition: background-color 0.3s ease;
-    }
-    ul.recommendation-list a:hover {
-      background-color: #ddd;
-    }
-    footer {
-      background-color: #333;
-      color: white;
-      text-align: center;
-      padding: 1em;
-    }
-    @media (max-width: 600px) {
-      ul.recommendation-list a {
-        font-size: 1em;
-      }
-    }
-  </style>
+  <script src="js/navbar.js"></script>
 </head>
 <body>
   <div class="site-wrapper">
-    <header>Recommendations</header>
-    <div data-include="navbar.html"></div>
+    <header class="site-header">Recommendations</header>
+    <nav id="navbar" aria-label="Main">
+      <div class="nav-container">
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">&#9776;</button>
+        <ul class="nav-links" id="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="resume.html">Resume</a></li>
+          <li><a href="recommendation.html" aria-current="page">Recommendations</a></li>
+          <li><a href="strengths.html">Strengths</a></li>
+          <li><a href="weaknessness.html">Weaknesses</a></li>
+          <li><a href="hobbies.html">Hobbies</a></li>
+          <li><a href="computers.html">Alex's Technology and Projects</a></li>
+          <li><a href="goals.html">Personal and Career Goals</a></li>
+          <li><a href="personalwebsites.html">My Other Websites</a></li>
+          <li><a href="music.html">Music</a></li>
+          <li><a href="github.html">Github</a></li>
+        </ul>
+      </div>
+    </nav>
     <section id="showcase">
       <div class="container">
         <h1>Recommendations</h1>
       </div>
     </section>
-    <div class="container main">
+    <div class="container content">
       <ul class="recommendation-list">
         <li><a href="assets/images/Alexletterofrecommendationv4.pdf" target="_blank" rel="noopener noreferrer">Recommendation from Elliott Cragen</a></li>
         <li><a href="assets/images/letterofrecommendation_2018_alexcv3.pdf" target="_blank" rel="noopener noreferrer">Recommendation from Sharon Radcliff</a></li>
         <li><a href="assets/images/recommendation_mary_f_ohlone_alex_cabralesv2.PDF" target="_blank" rel="noopener noreferrer">Recommendation from Mary Fontanilla</a></li>
       </ul>
     </div>
-    <footer>
-      <p>Alexander Cabrales © 2026</p>
-    </footer>
   </div>
+  <footer class="site-footer">
+    <p>Alexander Cabrales © 2026</p>
+  </footer>
 </body>
 </html>

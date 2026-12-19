@@ -1,24 +1,15 @@
-// js/navbar.js
+// js/navbar.js — mobile menu toggle only. The nav itself is plain HTML in each page.
+// Loaded in <head> without defer so the "js" class is set before first paint;
+// CSS collapses the mobile menu only when this class is present.
+document.documentElement.classList.add("js");
+
 document.addEventListener("DOMContentLoaded", () => {
-  const waitForNavbar = setInterval(() => {
-    const toggleButton = document.getElementById("menu-toggle");
-    const navLinks = document.getElementById("nav-links");
+  const toggle = document.getElementById("menu-toggle");
+  const links = document.getElementById("nav-links");
+  if (!toggle || !links) return;
 
-    if (toggleButton && navLinks) {
-      // ✅ Found the elements; set up event
-      toggleButton.addEventListener("click", () => {
-        navLinks.classList.toggle("show");
-      });
-
-      // ✅ Set active link
-      const links = navLinks.querySelectorAll("a");
-      links.forEach((link) => {
-        if (link.href === window.location.href) {
-          link.classList.add("active");
-        }
-      });
-
-      clearInterval(waitForNavbar); // Stop checking
-    }
-  }, 100); // Check every 100ms
+  toggle.addEventListener("click", () => {
+    const open = links.classList.toggle("show");
+    toggle.setAttribute("aria-expanded", String(open));
+  });
 });

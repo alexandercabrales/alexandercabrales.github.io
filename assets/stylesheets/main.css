@@ -1,227 +1,211 @@
-/* ========== Global Styles ========== */
-* {
+/* ========== Base ========== */
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
-html, body {
+html,
+body {
   height: 100%;
 }
 
 body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
   background-color: #f4f4f4;
   color: #555;
   font-family: Arial, Helvetica, sans-serif;
   font-size: 16px;
-  line-height: 1.6em;
-  display: flex;
-  flex-direction: column;
-  min-height: 100vh;
+  line-height: 1.6;
 }
 
 .site-wrapper {
-  flex: 1;
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
 }
 
-/* ========== Layout Containers ========== */
+a {
+  color: #005bbb;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin-top: 1em;
+  border-radius: 8px;
+}
+
+/* ========== Layout ========== */
 .container {
-  width: 90%;
-  max-width: 1200px;
-  margin: auto;
-  padding: 1em;
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 2em;
+}
+
+.content {
+  flex: 1 0 auto;
+}
+
+.content h2 {
+  margin-top: 1.5em;
+  color: #222;
+}
+
+.content h3 {
+  margin-top: 1.25em;
+  color: #222;
+}
+
+.content p {
+  margin: 0.75em 0;
+}
+
+.content ul {
+  margin: 0.5em 0 0.5em 2em;
+  list-style-type: disc;
 }
 
 /* ========== Header ========== */
-header {
+.site-header {
   background-color: #333;
-  color: white;
-  text-align: center;
+  color: #fff;
   padding: 1em;
-  font-size: 1.75em;
+  text-align: center;
+  font-size: 1.5em;
   letter-spacing: 1px;
 }
 
 /* ========== Navigation ========== */
 #navbar {
   background-color: #333;
-  color: white;
+  color: #fff;
 }
 
 .nav-container {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 0.75em 1em;
+  flex-direction: column;
+  align-items: flex-start;
   max-width: 1200px;
-  margin: auto;
+  margin: 0 auto;
+  padding: 0.75em 1em;
 }
 
 .nav-links {
-  list-style: none;
   display: flex;
-  gap: 1em;
   flex-wrap: wrap;
+  gap: 1em;
+  list-style: none;
 }
 
-.nav-links li a {
-  color: white;
-  text-decoration: none;
-  font-size: 1em;
+.nav-links a {
+  display: inline-block;
   padding: 0.5em 0.75em;
   border-radius: 4px;
+  color: #fff;
+  text-decoration: none;
   transition: background-color 0.3s ease;
 }
 
-.nav-links li a:hover,
-.nav-links li a.active {
+.nav-links a:hover,
+.nav-links a:focus-visible,
+.nav-links a[aria-current="page"] {
   background-color: #666;
 }
 
-/* ========== Mobile Nav Toggle ========== */
 .menu-toggle {
   display: none;
-  font-size: 1.5em;
-  color: white;
-  background: none;
+  padding: 0.25em 0.5em;
   border: none;
+  background: none;
+  color: #fff;
+  font-size: 1.5em;
   cursor: pointer;
 }
 
 @media (max-width: 768px) {
   .nav-links {
-    display: none;
     flex-direction: column;
+    gap: 0.25em;
     width: 100%;
-    background-color: #333;
   }
 
-  .nav-links.show {
-    display: flex;
-  }
-
-  .menu-toggle {
+  /* Collapse only when JS is running to reopen it; without JS the links stay visible. */
+  .js .menu-toggle {
     display: block;
+  }
+
+  .js .nav-links {
+    display: none;
+  }
+
+  .js .nav-links.show {
+    display: flex;
   }
 }
 
-/* ========== Showcase Section ========== */
+/* ========== Showcase banner ========== */
 #showcase {
-  background-image: url('assets/images/showcase.jpg');
+  background-color: #111;
+  background-image: url("../images/showcase.jpg");
   background-size: cover;
   background-position: center;
-  background-color: #111;
-  min-height: auto;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
   text-align: center;
-  padding: 3em 1em;
-  margin-bottom: 2em;
+}
+
+#showcase .container {
+  padding: 2em 1em;
 }
 
 #showcase h1 {
-  color: white;
+  color: #fff;
   font-size: 2em;
-  margin-bottom: 1em;
-  white-space: normal;
-  text-shadow: -2px -2px 0 #000, 2px -2px 0 #000, -2px 2px 0 #000, 2px 2px 0 #000;
-}
-
-/* ========== Music Visualizer ========== */
-#canvas {
-  width: 100%;
-  max-width: 900px;
-  height: 300px;
-  display: block;
-  margin: 20px auto;
-}
-
-#playBtn {
-  padding: 10px 20px;
-  font-size: 16px;
-  cursor: pointer;
-  background: #cc0000;
-  color: white;
-  border: none;
-  border-radius: 4px;
-  transition: background 0.3s ease;
-}
-
-#playBtn:hover {
-  background: #ff0000;
-}
-
-/* ========== Track Buttons ========== */
-.track-list {
-  margin-bottom: 1em;
-}
-
-.track-btn {
-  margin: 0.5em;
-  padding: 8px 16px;
-  border: none;
-  cursor: pointer;
-  background: #444;
-  color: white;
-  border-radius: 4px;
-  transition: background 0.3s ease;
-}
-
-.track-btn:hover {
-  background: #666;
-}
-
-.track-btn.active-track {
-  background: #cc0000;
-}
-
-/* ========== Main & Sidebar ========== */
-#main {
-  float: left;
-  width: 70%;
-  padding: 1em;
-}
-
-#sidebar {
-  float: right;
-  width: 30%;
-  background-color: #333;
-  color: white;
-  padding: 1em;
-}
-
-@media (max-width: 768px) {
-  #main, #sidebar {
-    width: 100%;
-    float: none;
-  }
-}
-
-/* ========== Images ========== */
-img {
-  max-width: 100%;
-  height: auto;
-  border-radius: 8px;
-  display: block;
-  margin-top: 1em;
+  line-height: 1.3;
+  -webkit-text-stroke: 2px #000;
+  paint-order: stroke fill;
 }
 
 /* ========== Footer ========== */
-#main-footer {
+.site-footer {
+  flex-shrink: 0;
   background-color: #333;
-  color: white;
+  color: #fff;
   text-align: center;
   padding: 1em;
-  margin-top: 2em;
 }
 
-/* ========== Recommendation List ========== */
-ul.recommendation-list {
+/* ========== Resume ========== */
+.resume-download {
+  text-align: center;
+}
+
+a.download-link {
+  display: inline-block;
+  margin-top: 1em;
+  padding: 0.75em 1.5em;
+  border-radius: 5px;
+  background-color: #444;
+  color: #fff;
+  font-size: 1.2em;
+  text-decoration: none;
+  transition: background-color 0.3s ease;
+}
+
+a.download-link:hover,
+a.download-link:focus-visible {
+  background-color: #666;
+}
+
+/* ========== Link lists (recommendations, websites, GitHub) ========== */
+.content ul.recommendation-list {
+  margin: 0;
   list-style: none;
-  padding: 0;
-  margin: 1em 0;
 }
 
 ul.recommendation-list li {
@@ -229,23 +213,191 @@ ul.recommendation-list li {
 }
 
 ul.recommendation-list a {
-  font-size: 1.1em;
-  color: #0044cc;
-  text-decoration: none;
-  background-color: #f2f2f2;
-  padding: 0.5em 1em;
-  border-radius: 5px;
   display: inline-block;
   max-width: 100%;
+  padding: 0.5em 1em;
+  border-radius: 5px;
+  background-color: #e8e8e8;
+  color: #0044cc;
+  font-size: 1.1em;
+  text-decoration: none;
   overflow-wrap: break-word;
+  transition: background-color 0.3s ease;
 }
 
-ul.recommendation-list a:hover {
+ul.recommendation-list a:hover,
+ul.recommendation-list a:focus-visible {
   background-color: #ddd;
+}
+
+ul.website-list a {
+  color: #0044cc;
+  text-decoration: none;
+}
+
+ul.website-list a:hover {
+  color: #222;
+  text-decoration: underline;
 }
 
 @media (max-width: 600px) {
   ul.recommendation-list a {
     font-size: 1em;
   }
+}
+
+/* ========== Music player ========== */
+.music-player {
+  padding: 40px 1em;
+}
+
+.mpc-screen {
+  display: inline-block;
+  width: 420px;
+  max-width: 90vw;
+  margin: 1em 0 1.2em;
+  padding: 12px 0;
+  border: 3px solid #444;
+  border-radius: 6px;
+  background-color: #0a0a0a;
+  box-shadow: 0 0 12px rgba(0, 0, 0, 0.8), inset 0 0 8px rgba(0, 0, 0, 0.6);
+  font-family: "Courier New", Courier, monospace;
+}
+
+.mpc-screen-header {
+  margin-bottom: 6px;
+  padding: 0 0 6px 16px;
+  border-bottom: 1px solid #222;
+  color: #888;
+  font-size: 0.7em;
+  letter-spacing: 3px;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+.track-btn {
+  display: block;
+  width: 100%;
+  padding: 7px 16px;
+  border: none;
+  border-bottom: 1px solid #1a1a1a;
+  background: none;
+  color: #b8a020;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 0.88em;
+  letter-spacing: 0.5px;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.track-btn:last-child {
+  border-bottom: none;
+}
+
+.track-btn:hover,
+.track-btn:focus-visible {
+  background-color: #1a1a0a;
+  color: #e8c830;
+}
+
+.track-btn.active-track {
+  background-color: #b8a020;
+  color: #000;
+  font-weight: bold;
+}
+
+.controls,
+.track-control,
+.volume-control {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 0.8em;
+}
+
+.controls {
+  gap: 6px;
+}
+
+.controls button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 4px;
+  background: #000;
+  color: #fff;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.controls button:hover,
+.controls button:focus-visible {
+  background: #222;
+}
+
+.volume-control label {
+  color: #fff;
+  font-size: 0.85em;
+  font-style: italic;
+}
+
+#volumeSlider,
+#trackSlider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 2px;
+  background: #444;
+  cursor: pointer;
+}
+
+#volumeSlider {
+  width: 120px;
+}
+
+#trackSlider {
+  width: 300px;
+  max-width: 80vw;
+}
+
+#volumeSlider::-webkit-slider-thumb,
+#trackSlider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #b8a020;
+  cursor: pointer;
+}
+
+#volumeSlider::-moz-range-thumb,
+#trackSlider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: none;
+  border-radius: 50%;
+  background: #b8a020;
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  .volume-control {
+    display: none;
+  }
+}
+
+#nowPlaying {
+  margin: 0.5em 0;
+  color: #fff;
+  font-style: italic;
+  text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000;
+}
+
+#canvas {
+  display: block;
+  max-width: 100%;
+  margin: 20px auto;
 }
