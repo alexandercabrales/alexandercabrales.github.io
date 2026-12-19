@@ -22,7 +22,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - Footer copyright year is hardcoded per page.
 
 ## CI
-- `.github/workflows/`: `claude-code-review.yml` runs Claude code review on PRs; `claude.yml` responds to `@claude` mentions in issues/PRs. Neither builds or deploys the site.
+- No GitHub Actions workflows; GitHub Pages deploys directly from master.
 
 ## Scope
 - Website files: root .html pages, assets/, js/, music/.
