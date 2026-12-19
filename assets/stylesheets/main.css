@@ -72,6 +72,13 @@ img {
   list-style-type: disc;
 }
 
+/* Keep standalone links at least 24px tall so they are easy to tap. */
+.content li a,
+.github-link {
+  display: inline-block;
+  padding: 3px 0;
+}
+
 /* ========== Header ========== */
 .site-header {
   background-color: #333;
@@ -343,13 +350,13 @@ ul.website-list a:hover {
   font-style: italic;
 }
 
+/* 24px tall hit area; the visible 4px track is drawn as a centered gradient. */
 #volumeSlider,
 #trackSlider {
   -webkit-appearance: none;
   appearance: none;
-  height: 4px;
-  border-radius: 2px;
-  background: #444;
+  height: 24px;
+  background: linear-gradient(#444, #444) center / 100% 4px no-repeat;
   cursor: pointer;
 }
 
