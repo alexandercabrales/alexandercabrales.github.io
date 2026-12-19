@@ -294,8 +294,10 @@ img {
   background-color: #fff;
 }
 
-.content .card h3 {
+.content .card h3,
+.content .card h4 {
   margin-top: 0;
+  color: #222;
   font-size: 1.1em;
 }
 
