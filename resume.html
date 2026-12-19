@@ -2,86 +2,136 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Resume Page</title>
-  <link rel="stylesheet" href="assets/stylesheets/main.css" />
-  <style>
-    html, body {
-      height: 100%;
-      margin: 0;
-      font-family: Arial, sans-serif;
-    }
-    .site-wrapper {
-      display: flex;
-      flex-direction: column;
-      min-height: 100vh;
-    }
-    header {
-      background-color: #333;
-      color: white;
-      padding: 1em;
-      text-align: center;
-      font-size: 1.5em;
-    }
-    #showcase {
-      background-image: url('assets/images/showcase.jpg');
-      background-size: cover;
-      background-position: center;
-      padding: 2em;
-      background-color: #eee;
-      text-align: center;
-    }
-    #showcase h1 {
-      color: white;
-      -webkit-text-stroke: 2px black;
-    }
-    .main {
-      flex: 1;
-      padding: 2em;
-      text-align: center;
-    }
-    #main-footer {
-      background-color: #333;
-      color: white;
-      text-align: center;
-      padding: 1em;
-    }
-    a.download-link {
-      font-size: 1.2em;
-      display: inline-block;
-      margin-top: 1em;
-      background-color: #444;
-      color: white;
-      padding: 0.75em 1.5em;
-      text-decoration: none;
-      border-radius: 5px;
-      transition: background 0.3s;
-    }
-    a.download-link:hover {
-      background-color: #666;
-    }
-  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Resume – Alexander Cabrales</title>
+  <meta name="description" content="Resume of Alexander Cabrales: Senior Coordinator, Real Estate Law at Ross Stores; California Notary Public; bilingual English and Spanish." />
+  <link rel="stylesheet" href="assets/stylesheets/main.css?v=20261218" />
+  <script src="js/navbar.js?v=20261218"></script>
 </head>
 <body>
   <div class="site-wrapper">
-    <header>Resume</header>
-    <div data-include="navbar.html"></div>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="site-name" href="index.html">Alexander Cabrales</a>
+        <nav id="navbar" aria-label="Main">
+          <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">&#9776;</button>
+          <ul class="nav-links" id="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="resume.html" aria-current="page">Resume</a></li>
+            <li><a href="music.html">Music</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
     <section id="showcase">
       <div class="container">
         <h1>Resume</h1>
       </div>
     </section>
-    <div class="container main">
-      <p>You can download my resume here:</p>
-      <a class="download-link" href="assets/images/Alexander_Cabrales_Resume.pdf" target="_blank">
-        Download Resume (PDF)
-      </a>
-    </div>
-    <footer id="main-footer">
-      <p>Alexander Cabrales © 2026</p>
-    </footer>
+    <main class="container content">
+      <section id="summary">
+        <h2>Summary</h2>
+        <p class="lead">Senior Coordinator with 7 years supporting a high-volume corporate real estate legal department at Ross Stores that handles 100+ leases a year. California Notary Public; bilingual in English and Spanish.</p>
+        <div class="actions">
+          <a class="button" href="assets/images/Alexander_Cabrales_Resume.pdf" target="_blank" rel="noopener">Download resume (PDF)</a>
+        </div>
+      </section>
+
+      <section id="experience">
+        <h2>Experience</h2>
+        <div class="job">
+          <h3>Senior Coordinator, Real Estate Law</h3>
+          <p class="card-meta">Ross Stores, Inc. · Dublin, CA · 2019 – Present</p>
+          <ul>
+            <li>Support 5 attorneys and real estate managers in a legal department handling 100+ leases a year.</li>
+            <li>Coordinate daily with 5 outside counsel firms and upload 150+ legal documents a week to the internal database and SharePoint.</li>
+            <li>Use AI tools (ChatGPT, Claude, Copilot) to draft correspondence and summarize leases into key-point checklists.</li>
+            <li>Build Excel trackers and templates, and prepare documents for e-signature in DocuSign.</li>
+          </ul>
+        </div>
+        <div class="job">
+          <h3>ESL Tutor</h3>
+          <p class="card-meta">Ohlone College · Fremont, CA · 2017 – 2018</p>
+          <ul>
+            <li>Reviewed and proofread student writing, giving targeted feedback on recurring grammar issues.</li>
+            <li>Partnered with faculty to help students reach college-level reading and writing proficiency.</li>
+          </ul>
+        </div>
+        <div class="job">
+          <h3>Crew Member</h3>
+          <p class="card-meta">In-N-Out Burger · Milpitas, CA · 2013 – 2016</p>
+          <ul>
+            <li>Delivered fast, accurate customer service in a high-volume environment.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="education">
+        <h2>Education &amp; certifications</h2>
+        <ul>
+          <li><strong>B.S., Criminal Justice</strong> – California State University, East Bay (2014)</li>
+          <li><strong>A.S., Information Technology</strong> – Ohlone College (2018)</li>
+          <li><strong>Notary Public</strong> – State of California (active commission)</li>
+        </ul>
+      </section>
+
+      <section id="skills">
+        <h2>Skills</h2>
+        <ul>
+          <li><strong>Legal &amp; records:</strong> legal document workflow, lease and contract files, outside counsel coordination, records management, confidential files</li>
+          <li><strong>Software:</strong> Microsoft Office (advanced Excel), Adobe Acrobat Pro, SharePoint, DocuSign</li>
+          <li><strong>AI tools:</strong> ChatGPT, Claude, Copilot, Adobe AI, Grok</li>
+          <li><strong>Technical:</strong> HTML, CSS, SQL, Python, JavaScript; IT networking and security fundamentals</li>
+          <li><strong>Languages:</strong> English (fluent), Spanish (proficient)</li>
+        </ul>
+      </section>
+
+      <section id="recommendations">
+        <h2>Recommendations</h2>
+        <h3>For law school (2026)</h3>
+        <ul class="cards">
+          <li class="card">
+            <h4>J. Michael Dail</h4>
+            <p class="card-meta">Vice President, Real Estate Law, Ross Stores, Inc. · My direct supervisor · October 2026</p>
+            <blockquote>“he finds genuine satisfaction in solving problems, regardless of whether praise follows”</blockquote>
+            <p class="card-link"><a href="assets/images/Mike_Dail_Law_School_Recommendation_2026.pdf" target="_blank" rel="noopener">Read the letter (PDF)</a></p>
+          </li>
+          <li class="card">
+            <h4>Elliott Cragen</h4>
+            <p class="card-meta">Professor, English Composition (Retired), Ohlone College · September 2026</p>
+            <blockquote>“a level of thoroughness, consistency, and fairness that I greatly valued”</blockquote>
+            <p class="card-link"><a href="assets/images/Elliott_Cragen_Law_School_Recommendation_2026.pdf" target="_blank" rel="noopener">Read the letter (PDF)</a></p>
+          </li>
+        </ul>
+
+        <h3>Earlier recommendations (2018)</h3>
+        <ul class="cards">
+          <li class="card">
+            <h4>Elliott Cragen</h4>
+            <p class="card-meta">Adjunct English Faculty, Ohlone College · June 2018</p>
+            <blockquote>“organized, friendly, and patient with students who come from diverse backgrounds”</blockquote>
+            <p class="card-link"><a href="assets/images/Alexletterofrecommendationv4.pdf" target="_blank" rel="noopener">Read the letter (PDF)</a></p>
+          </li>
+          <li class="card">
+            <h4>Sharon Radcliff</h4>
+            <p class="card-meta">English Faculty, Ohlone College · June 2018</p>
+            <blockquote>“continuously went beyond the basic job requirements to provide excellent help to students”</blockquote>
+            <p class="card-link"><a href="assets/images/letterofrecommendation_2018_alexcv3.pdf" target="_blank" rel="noopener">Read the letter (PDF)</a></p>
+          </li>
+          <li class="card">
+            <h4>Mary Fontanilla</h4>
+            <p class="card-meta">Instructional Assistant, Ohlone College English Learning Center · December 2018</p>
+            <blockquote>“Alexander Cabrales has my highest recommendation.”</blockquote>
+            <p class="card-link"><a href="assets/images/recommendation_mary_f_ohlone_alex_cabralesv2.PDF" target="_blank" rel="noopener">Read the letter (PDF)</a></p>
+          </li>
+        </ul>
+      </section>
+    </main>
   </div>
-  <script src="js/include.js"></script>
-  <script src="js/navbar.js"></script>
+  <footer class="site-footer">
+    <p>Alexander Cabrales © 2026</p>
+  </footer>
 </body>
 </html>

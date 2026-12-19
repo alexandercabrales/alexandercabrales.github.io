@@ -2,83 +2,116 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>My Personal Page</title>
-  <link rel="stylesheet" href="assets/stylesheets/main.css" />
-  <script defer src="js/include.js"></script>
-  <script defer src="js/navbar.js"></script>
-  <style>
-    html, body {
-      height: 100%;
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background-color: #f4f4f4;
-      color: #555;
-    }
-    .site-wrapper {
-      display: flex;
-      flex-direction: column;
-      min-height: 100vh;
-    }
-    header {
-      background-color: #333;
-      color: white;
-      padding: 1em;
-      text-align: center;
-      font-size: 1.5em;
-    }
-    #showcase {
-      background-color: #eee;
-      padding: 2em;
-      text-align: center;
-      background-image: url('assets/images/showcase.jpg');
-      background-size: cover;
-      background-position: center;
-    }
-    #showcase h1 {
-      color: white;
-      -webkit-text-stroke: 2px black;
-    }
-    .container {
-      max-width: 1000px;
-      margin: auto;
-      padding: 2em;
-      flex: 1 0 auto;
-    }
-    footer {
-      background-color: #333;
-      color: white;
-      text-align: center;
-      padding: 1em;
-      flex-shrink: 0;
-    }
-    img {
-      max-width: 100%;
-      height: auto;
-      margin-top: 1em;
-    }
-  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Home – Alexander Cabrales</title>
+  <meta name="description" content="Alexander Cabrales: legal operations in real estate law at Ross Stores, starting law school in Fall 2027. California Notary Public and music producer (Al Cabrawl)." />
+  <link rel="stylesheet" href="assets/stylesheets/main.css?v=20261218" />
+  <script src="js/navbar.js?v=20261218"></script>
 </head>
 <body>
   <div class="site-wrapper">
-    <header>Welcome</header>
-    <div data-include="navbar.html"></div>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="site-name" href="index.html">Alexander Cabrales</a>
+        <nav id="navbar" aria-label="Main">
+          <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">&#9776;</button>
+          <ul class="nav-links" id="nav-links">
+            <li><a href="index.html" aria-current="page">Home</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="resume.html">Resume</a></li>
+            <li><a href="music.html">Music</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
     <section id="showcase">
       <div class="container">
-        <h1>Hi, how are you?</h1>
+        <h1>Hi, I'm Alexander Cabrales</h1>
       </div>
     </section>
-    <div class="container">
-      <section class="main">
-        <p>My name is<br />
-          <img src="assets/images/alexandercablogov1.jpg" alt="Personal Logo" />
-        </p>
+    <main class="container content">
+      <section id="about" class="intro" aria-label="About me">
+        <div>
+          <p class="lead">I was born in Hayward, California, and I work in Real Estate Law at Ross Stores. I started on the administrative side, and today I do more and more legal operations work, like the document management workflow I'm building in SharePoint.</p>
+          <p>I'm planning to start law school in Fall 2027 to become a lawyer in California. I'm also a California Notary Public, bilingual in English and Spanish, and outside of work I tinker with computers and make music as Al Cabrawl.</p>
+          <div class="actions">
+            <a class="button" href="resume.html">Resume</a>
+            <a class="button button-secondary" href="music.html">Listen</a>
+          </div>
+        </div>
+        <img src="assets/images/alexandercablogov1.jpg" alt="Alexander Cabrales – Striving for Excellence logo" width="800" height="532" />
       </section>
-      <aside id="sidebar"></aside>
-    </div>
-    <footer id="main-footer">
-      <p>Alexander Cabrales © 2026</p>
-    </footer>
+
+      <section id="strengths">
+        <h2>Strengths</h2>
+        <ul>
+          <li>I'm a people-oriented individual who enjoys social interaction.</li>
+          <li>I follow directions well and complete tasks properly and efficiently.</li>
+          <li>I have sound morals and a strong work ethic, making me a reliable person.</li>
+          <li>I communicate well and think critically to solve problems.</li>
+          <li>I have a great smile.</li>
+          <li>I maintain and contribute to a productive working environment.</li>
+        </ul>
+      </section>
+
+      <section id="growing">
+        <h2>Areas I'm Growing In</h2>
+        <ul>
+          <li><strong>Technology &amp; IT</strong> – Still building deep expertise, but I actively learn new tools and technologies to keep expanding my skill set.</li>
+          <li><strong>Spanish</strong> – Conversational and functional; I practice daily to reach fluency.</li>
+          <li><strong>Programming</strong> – Comfortable with C++, HTML, CSS, JavaScript, and Python through personal projects; continuing to build toward more advanced, professional-level work.</li>
+          <li><strong>Communication style</strong> – I'm naturally reserved, but that doesn't get in the way of clear, effective communication.</li>
+        </ul>
+      </section>
+
+      <section id="goals">
+        <h2>Goals</h2>
+        <h3>Career</h3>
+        <p>I'm applying to law schools to start in Fall 2027, with the goal of becoming a lawyer in California. Alongside that, I'm continuing to build my experience in law, especially in legal operations.</p>
+        <h3>Personal</h3>
+        <ul>
+          <li>I'm working on losing some weight this year.</li>
+          <li>Weekly Gym</li>
+          <li>Better Dieting</li>
+        </ul>
+      </section>
+
+      <section id="hobbies">
+        <h2>Hobbies</h2>
+        <h3>Music Production</h3>
+        <ul>
+          <li>I use FL Studio to create beats and sample tracks.</li>
+          <li>I mainly use Serato Sample, Fruity Slicer, &amp; FL Slice X for sampling.</li>
+          <li>My main machines are a MPD26 and a Casio CT-S300.</li>
+          <li>However, I just bought a MPC 1000 and I'm currently fixing it up and studying how the machine works.</li>
+        </ul>
+        <h3>Sports and E-Sports</h3>
+        <ul>
+          <li>I've always had a passion for sports at a young age, playing soccer, baseball, and tennis.</li>
+          <li>I ended up playing tennis in high school and also began to play the e-sport Counter Strike.</li>
+          <li>I play tennis and Counter Strike still and enjoy watching soccer, football and baseball on TV.</li>
+        </ul>
+        <h3>Technology</h3>
+        <ul>
+          <li>I do, from time to time, explore software and hardware for older machines/applications.</li>
+          <li>I like tinkering with coding, such as HTML, JavaScript, &amp; CSS.</li>
+        </ul>
+        <h3>Reading &amp; Writing</h3>
+        <ul>
+          <li>I love to read and write every day, and I write fiction and poems in my spare time.</li>
+          <li>Some of my favorite authors are John Steinbeck, Hunter S. Thompson, Edgar Allan Poe, and Kurt Vonnegut.</li>
+        </ul>
+        <h3>Gaming</h3>
+        <ul>
+          <li>I like casual gaming with friends and exploring new releases (if warranted).</li>
+          <li>I do like playing classic games through emulation setups and retro gaming, specifically the PS3.</li>
+        </ul>
+      </section>
+    </main>
   </div>
+  <footer class="site-footer">
+    <p>Alexander Cabrales © 2026</p>
+  </footer>
 </body>
 </html>

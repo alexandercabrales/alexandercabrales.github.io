@@ -12,11 +12,16 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Commands
 - No build, lint, or test tooling — plain HTML/CSS/JS, no package.json.
-- Preview locally: `npx serve .` (required — see navbar note below; opening files via `file://` breaks the include).
+- Preview locally: `npx serve .`
 
 ## Architecture
-- One standalone HTML page per section at the repo root (`index.html`, `resume.html`, `music.html`, …). Each page links `assets/stylesheets/main.css` **and** has its own inline `<style>` block that redefines layout (header, `.container`, footer). Check both when changing styling.
-- Shared navbar: pages contain `<div data-include="navbar.html"></div>`. `js/include.js` fetches the file on `DOMContentLoaded` and injects it; `js/navbar.js` polls every 100ms until `#menu-toggle`/`#nav-links` exist, then wires the mobile toggle and marks the active link. Adding a page = create the HTML (copy an existing page's `<head>` with both deferred scripts) and add a link in `navbar.html`.
+- Five content pages at the repo root: `index.html` (intro + About sections `#strengths`, `#growing`, `#goals`, `#hobbies`), `projects.html` (`#featured`, `#web`, `#hardware`, `#setup`), `resume.html` (key points + `#recommendations`), `music.html`, `contact.html`.
+- The other root `.html` files (`strengths`, `weaknessness`, `goals`, `hobbies`, `computers`, `github`, `personalwebsites`, `recommendation`) are redirect stubs (meta refresh + link, `noindex`) that keep old URLs working. Don't add content or nav to them; if a target section's `id` changes, update the stub.
+- All styling lives in `assets/stylesheets/main.css`; pages have no `<style>` blocks or `style=""` attributes. `url()` paths in the CSS are relative to the CSS file (`../images/…`). Theme colors and the font stack are CSS variables in `:root` (Studio gold: off-white page, near-black ink, gold `--gold` for fills only and `--gold-ink` for links/focus, since plain gold fails contrast as text). Reusable pieces: `.cards`/`.card` (+ `.card-meta`, `.card-link`), `.button`/`.button-secondary` inside `.actions`, `.lead`. The music page is a dark panel (`#showcase.music-player`) that keeps its retro sampler look.
+- Cache busting: pages load `main.css?v=YYYYMMDD` and `navbar.js?v=YYYYMMDD`. When either file changes, bump the `v=` value in every content page.
+- Every content page shares the same chrome: `<head>` (title `Page – Alexander Cabrales`), a slim `header.site-header` > `.header-inner` holding the site name (linking home) and `nav#navbar`, the page's only `<h1>` in `#showcase` (a plain title block; on the music page it is the player's `<main>`), content in `main.container.content`, `footer.site-footer`.
+- The nav is plain HTML copied into every content page; the current page's link has `aria-current="page"`. Changing the nav = edit it in all five pages identically. `js/navbar.js` (loaded in `<head>`, not deferred) only adds a `js` class to `<html>` and toggles the mobile menu + `aria-expanded`; without JS the mobile menu stays open.
+- Adding a page = copy an existing content page, change title/h1/content, set `aria-current`, and add the link to the nav in every content page.
 - `music.html` is a self-contained player: track list is `.track-btn` buttons with `data-src="music/trackN.mp3"`, driven by an inline script controlling a single `<audio id="audio">` (auto-advances, wraps). New tracks need both the mp3 in `music/` and a button.
 - Documents (resume, recommendation letters, project PDFs) live in `assets/images/` alongside images. When a new resume version is added, update the link in `resume.html`.
 - Footer copyright year is hardcoded per page.
