@@ -417,23 +417,56 @@ img {
   flex: 1 0 auto;
   background-color: #141414;
   color: #e8e6df;
-  text-align: center;
 }
 
 #showcase.music-player .container {
-  padding: 2.5em 1em 3em;
+  padding: 1em 0.75em 2em;
+}
+
+.sampler [hidden] {
+  display: none;
+}
+
+/* The sampler body: a rubbery grey case holding two screens and the transport pads. */
+.sampler {
+  display: grid;
+  gap: 1em;
+  padding: 0.9em;
+  border: 1px solid #3a3a38;
+  border-radius: 14px;
+  background: linear-gradient(#2b2b29, #1f1f1e);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.sampler-plate {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1em;
+  padding: 0 0.25em;
 }
 
 #showcase.music-player h1 {
   color: #fff;
+  font-size: clamp(1.6rem, 1.3rem + 1.4vw, 2.2rem);
+}
+
+.sampler-led {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #4a4320;
+  box-shadow: inset 0 0 2px #000;
+  transition: background 0.15s ease, box-shadow 0.15s ease;
+}
+
+.is-playing .sampler-led {
+  background: #ffe45c;
+  box-shadow: 0 0 10px 2px rgba(255, 228, 92, 0.55);
 }
 
 .mpc-screen {
-  display: inline-block;
-  width: 420px;
-  max-width: 90vw;
-  margin: 1.25em 0 1.2em;
-  padding: 12px 0;
   border: 3px solid #444;
   border-radius: 6px;
   background-color: #0a0a0a;
@@ -442,34 +475,266 @@ img {
 }
 
 .mpc-screen-header {
-  margin-bottom: 6px;
-  padding: 0 0 6px 16px;
+  display: flex;
+  justify-content: space-between;
+  gap: 1em;
+  padding: 10px 16px 8px;
   border-bottom: 1px solid #222;
-  color: #888;
-  font-size: 0.7em;
-  letter-spacing: 3px;
-  text-align: left;
+  color: #999;
+  font-size: 0.75rem;
+  font-weight: normal;
+  letter-spacing: 2px;
+  line-height: 1.4;
   text-transform: uppercase;
 }
 
-.track-btn {
-  display: block;
+/* Playing screen */
+.deck {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.deck-screen {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding-bottom: 12px;
+}
+
+/* Always two lines tall so long titles don't move the controls. */
+#nowPlaying {
+  min-height: 2.5em;
+  margin: 12px 16px;
+  color: #e8c830;
+  font-size: 1.05rem;
+  font-weight: bold;
+  line-height: 1.25;
+}
+
+.visualizer {
+  position: relative;
+  display: grid;
+  flex: 1;
+  align-items: center;
+  min-height: 96px;
+  margin: 0 16px;
+}
+
+/* No bars on iOS or with reduced motion; see the script in music.html. */
+.no-visualizer .visualizer {
+  min-height: 0;
+}
+
+.no-visualizer #canvas {
+  display: none;
+}
+
+#canvas {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  padding: 7px 16px;
+  height: 100%;
+}
+
+.track-clock {
+  display: flex;
+  justify-content: space-between;
+  margin: 0 16px;
+  color: #e8c830;
+  font-size: 0.95rem;
+  line-height: 1.2;
+}
+
+/* Shown over the visualizer, so an error doesn't move the buttons. */
+#playerMessage:not(:empty) {
+  position: relative;
+  padding: 8px 0;
+  background: #0a0a0a;
+  color: #ffb4a2;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+/* Sliders: 44px tall hit area; the visible 6px track is drawn as a centered gradient. */
+#volumeSlider,
+#trackSlider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 44px;
+  background: linear-gradient(to right, var(--gold) var(--fill, 0%), #666 var(--fill, 0%)) center / 100% 6px no-repeat;
+  cursor: pointer;
+}
+
+#trackSlider {
+  width: calc(100% - 32px);
+  margin: 4px 16px 0;
+}
+
+#volumeSlider {
+  width: 140px;
+}
+
+#volumeSlider:focus-visible,
+#trackSlider:focus-visible {
+  outline: 2px solid #e8c830;
+}
+
+#volumeSlider::-webkit-slider-thumb,
+#trackSlider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border: 2px solid #0a0a0a;
+  border-radius: 50%;
+  background: #e8c830;
+  cursor: pointer;
+}
+
+#volumeSlider::-moz-range-thumb,
+#trackSlider::-moz-range-thumb {
+  box-sizing: border-box;
+  width: 20px;
+  height: 20px;
+  border: 2px solid #0a0a0a;
+  border-radius: 50%;
+  background: #e8c830;
+  cursor: pointer;
+}
+
+/* Transport pads */
+.controls {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr 1fr;
+  gap: 10px;
+  margin-top: 1em;
+}
+
+.controls button {
+  display: grid;
+  place-items: center;
+  height: 60px;
+  border: 1px solid #111;
+  border-radius: 8px;
+  background: linear-gradient(#4a4a47, #373735);
+  box-shadow: 0 3px 0 #111, inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  color: #fff;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background 0.15s ease;
+}
+
+.controls button:hover {
+  background: linear-gradient(#5a5a56, #454542);
+}
+
+.controls button:active {
+  box-shadow: 0 1px 0 #111, inset 0 1px 4px rgba(0, 0, 0, 0.5);
+  transform: translateY(2px);
+}
+
+.controls button:focus-visible {
+  outline: 3px solid #e8c830;
+  outline-offset: 2px;
+}
+
+.controls #playBtn {
+  background: linear-gradient(var(--gold-light), var(--gold));
+  color: var(--on-gold);
+}
+
+.controls #playBtn:hover {
+  background: linear-gradient(#dcc34c, var(--gold-light));
+}
+
+.controls svg {
+  width: 26px;
+  height: 26px;
+  fill: currentColor;
+}
+
+.icon-pause,
+.is-playing .icon-play {
+  display: none;
+}
+
+.is-playing .icon-pause {
+  display: block;
+}
+
+/* Phones have volume buttons, and a phone has no Space bar to hint at. */
+.volume-control,
+.key-hint {
+  display: none;
+}
+
+.volume-control {
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 0.75em;
+  font-size: 0.9rem;
+}
+
+.key-hint {
+  color: #b5b2a8;
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.key-hint kbd {
+  display: inline-block;
+  min-width: 1.8em;
+  padding: 0 0.45em;
+  border: 1px solid #555;
+  border-radius: 4px;
+  background: #171716;
+  color: #e8e6df;
+  font-family: "Courier New", Courier, monospace;
+}
+
+.key-hint kbd:nth-of-type(2) {
+  margin-left: 1em;
+}
+
+.no-script {
+  margin-top: 1em;
+  text-align: center;
+}
+
+/* Track list screen */
+.track-list {
+  list-style: none;
+}
+
+.track-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 48px;
+  padding: 6px 16px;
   border: none;
   border-bottom: 1px solid #1a1a1a;
   background: none;
   color: var(--gold);
   font-family: "Courier New", Courier, monospace;
-  font-size: 0.88em;
-  letter-spacing: 0.5px;
+  font-size: 0.9rem;
+  line-height: 1.25;
   text-align: left;
   cursor: pointer;
+  touch-action: manipulation;
   transition: background 0.15s ease, color 0.15s ease;
 }
 
-.track-btn:last-child {
+.track-list li:last-child .track-btn {
   border-bottom: none;
+}
+
+.track-title {
+  flex: 1;
+  min-width: 0;
 }
 
 .track-btn:hover,
@@ -489,108 +754,54 @@ img {
   font-weight: bold;
 }
 
-.controls,
-.track-control,
-.volume-control {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 0.8em;
+/* While it plays, the current track shows a pause mark over its number: pressing it pauses. */
+.is-playing .active-track .track-num {
+  background: linear-gradient(to right, #000 5px, transparent 5px 10px, #000 10px 15px, transparent 15px) no-repeat;
+  color: transparent;
 }
 
-.controls {
-  gap: 6px;
+/* Gold on gold would hide the ring, so the current track gets a dark one. */
+.track-btn.active-track:focus-visible {
+  outline: 3px solid #000;
+  outline-offset: -5px;
 }
 
-.controls button {
-  min-width: 48px;
-  padding: 10px 20px;
-  border: 1px solid #444;
-  border-radius: 6px;
-  background: #262626;
-  color: #fff;
-  font-family: var(--font);
-  font-size: 16px;
-  cursor: pointer;
-  transition: background 0.2s ease, border-color 0.2s ease;
-}
+@media (min-width: 769px) {
+  #showcase.music-player .container {
+    padding: 2em 1.25em 2.5em;
+  }
 
-.controls button:hover,
-.controls button:focus-visible {
-  border-color: var(--gold);
-  background: #333;
-}
+  .sampler {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: 1.25em;
+    padding: 1.25em;
+  }
 
-.controls button:focus-visible {
-  outline: 2px solid #e8c830;
-}
+  .sampler-plate {
+    grid-column: 1 / -1;
+  }
 
-.volume-control label {
-  color: #fff;
-  font-size: 0.85em;
-  font-style: italic;
-}
+  #nowPlaying {
+    font-size: 1.2rem;
+  }
 
-/* 24px tall hit area; the visible 4px track is drawn as a centered gradient. */
-#volumeSlider,
-#trackSlider {
-  -webkit-appearance: none;
-  appearance: none;
-  height: 24px;
-  background: linear-gradient(#777, #777) center / 100% 4px no-repeat;
-  cursor: pointer;
-}
+  .track-btn {
+    min-height: 44px;
+  }
 
-#volumeSlider {
-  width: 120px;
-}
-
-#trackSlider {
-  width: 300px;
-  max-width: 80vw;
-}
-
-#volumeSlider:focus-visible,
-#trackSlider:focus-visible {
-  outline: 2px solid #e8c830;
-}
-
-#volumeSlider::-webkit-slider-thumb,
-#trackSlider::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  background: var(--gold);
-  cursor: pointer;
-}
-
-#volumeSlider::-moz-range-thumb,
-#trackSlider::-moz-range-thumb {
-  width: 14px;
-  height: 14px;
-  border: none;
-  border-radius: 50%;
-  background: var(--gold);
-  cursor: pointer;
-}
-
-@media (max-width: 768px) {
   .volume-control {
-    display: none;
+    display: flex;
   }
 }
 
-#nowPlaying {
-  margin: 0.5em 0;
-  color: #e8e6df;
-  font-style: italic;
+@media (min-width: 769px) and (hover: hover) {
+  .key-hint {
+    display: block;
+  }
 }
 
-#canvas {
-  display: block;
-  max-width: 100%;
-  margin: 20px auto;
+@media (prefers-reduced-motion: reduce) {
+  .controls button:active {
+    transform: none;
+  }
 }
