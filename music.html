@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Music – Alexander Cabrales</title>
   <meta name="description" content="Beats, flips and remixes by Al Cabrawl (Alexander Cabrales), with a retro sampler-style player." />
-  <link rel="stylesheet" href="assets/stylesheets/main.css?v=20261218" />
-  <script src="js/navbar.js?v=20261218"></script>
+  <link rel="stylesheet" href="assets/stylesheets/main.css?v=20261220" />
+  <script src="js/navbar.js?v=20261220"></script>
 </head>
 <body>
   <div class="site-wrapper">
@@ -27,43 +27,144 @@
     </header>
     <main id="showcase" class="music-player">
       <div class="container">
-        <h1>Al Cabrawl</h1>
+        <div class="sampler" id="player">
+          <div class="sampler-plate">
+            <h1>Al Cabrawl</h1>
+            <span class="sampler-led" aria-hidden="true"></span>
+          </div>
 
-        <div class="mpc-screen">
-          <div class="mpc-screen-header">&#9654; Sequence / Song</div>
-          <button class="track-btn active-track" data-src="music/track1.mp3">01. Anchor Ringing</button>
-          <button class="track-btn" data-src="music/track2.mp3">02. Men I Trust - Serenade of Water (Al Cabrawl Remix)</button>
-          <button class="track-btn" data-src="music/track3.mp3">03. Screaming (Gallows Flip)</button>
-          <button class="track-btn" data-src="music/track4.mp3">04. Melon Mood Booster</button>
-          <button class="track-btn" data-src="music/track5.mp3">05. Mad Angst</button>
-          <button class="track-btn" data-src="music/track6.mp3">06. Demand</button>
-          <button class="track-btn" data-src="music/track7.mp3">07. Viola Villan</button>
-          <button class="track-btn" data-src="music/track8.mp3">08. Kali</button>
-          <button class="track-btn" data-src="music/track9.mp3">09. gila</button>
-          <button class="track-btn" data-src="music/track10.mp3">10. So Go</button>
-          <button class="track-btn" data-src="music/track11.mp3">11. Andrey's song</button>
-          <button class="track-btn" data-src="music/track12.mp3">12. Mura Masa & Ledbyher - Needja (Al Cabrawl Remix)</button>
+          <section class="deck" aria-label="Player">
+            <div class="mpc-screen deck-screen">
+              <div class="mpc-screen-header">
+                <span id="playState">Stopped</span>
+                <span id="trackCount">Track 01/12</span>
+              </div>
+              <p id="nowPlaying" aria-live="polite">Anchor Ringing</p>
+              <div class="visualizer">
+                <canvas id="canvas" aria-hidden="true"></canvas>
+                <p id="playerMessage" role="status"></p>
+              </div>
+              <input type="range" id="trackSlider" aria-label="Track position" min="0" max="112" step="0.1" value="0" autocomplete="off" />
+              <div class="track-clock" aria-hidden="true">
+                <span id="currentTime">0:00</span>
+                <span id="duration">1:52</span>
+              </div>
+            </div>
+
+            <div class="controls">
+              <button id="prevBtn" type="button" aria-label="Previous track">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h3v14H5zM20 5v14L9 12z" /></svg>
+              </button>
+              <button id="playBtn" type="button" aria-label="Play">
+                <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z" /></svg>
+                <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z" /></svg>
+              </button>
+              <button id="nextBtn" type="button" aria-label="Next track">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5h3v14h-3zM4 5v14l11-7z" /></svg>
+              </button>
+            </div>
+
+            <div class="volume-control" id="volumeControl">
+              <label for="volumeSlider">Volume</label>
+              <input type="range" id="volumeSlider" min="0" max="1" step="0.05" value="1" autocomplete="off" />
+            </div>
+
+            <p class="key-hint"><kbd>Space</kbd> play or pause <kbd>&larr;</kbd> <kbd>&rarr;</kbd> change track</p>
+            <noscript><p class="no-script">This player needs JavaScript to play the tracks.</p></noscript>
+          </section>
+
+          <section class="mpc-screen track-screen" aria-labelledby="trackListHeading">
+            <h2 class="mpc-screen-header" id="trackListHeading">Sequence / Song</h2>
+            <ol class="track-list" id="trackList" role="list">
+              <li>
+                <button class="track-btn active-track" type="button" data-src="music/track1.mp3" aria-current="true">
+                  <span class="track-num">01</span>
+                  <span class="track-title">Anchor Ringing</span>
+                  <span class="track-time">1:52</span>
+                </button>
+              </li>
+              <li>
+                <button class="track-btn" type="button" data-src="music/track2.mp3">
+                  <span class="track-num">02</span>
+                  <span class="track-title">Men I Trust - Serenade of Water (Al Cabrawl Remix)</span>
+                  <span class="track-time">4:03</span>
+                </button>
+              </li>
+              <li>
+                <button class="track-btn" type="button" data-src="music/track3.mp3">
+                  <span class="track-num">03</span>
+                  <span class="track-title">Screaming (Gallows Flip)</span>
+                  <span class="track-time">3:51</span>
+                </button>
+              </li>
+              <li>
+                <button class="track-btn" type="button" data-src="music/track4.mp3">
+                  <span class="track-num">04</span>
+                  <span class="track-title">Melon Mood Booster</span>
+                  <span class="track-time">1:11</span>
+                </button>
+              </li>
+              <li>
+                <button class="track-btn" type="button" data-src="music/track5.mp3">
+                  <span class="track-num">05</span>
+                  <span class="track-title">Mad Angst</span>
+                  <span class="track-time">1:15</span>
+                </button>
+              </li>
+              <li>
+                <button class="track-btn" type="button" data-src="music/track6.mp3">
+                  <span class="track-num">06</span>
+                  <span class="track-title">Demand</span>
+                  <span class="track-time">1:15</span>
+                </button>
+              </li>
+              <li>
+                <button class="track-btn" type="button" data-src="music/track7.mp3">
+                  <span class="track-num">07</span>
+                  <span class="track-title">Viola Villan</span>
+                  <span class="track-time">1:43</span>
+                </button>
+              </li>
+              <li>
+                <button class="track-btn" type="button" data-src="music/track8.mp3">
+                  <span class="track-num">08</span>
+                  <span class="track-title">Kali</span>
+                  <span class="track-time">1:43</span>
+                </button>
+              </li>
+              <li>
+                <button class="track-btn" type="button" data-src="music/track9.mp3">
+                  <span class="track-num">09</span>
+                  <span class="track-title">gila</span>
+                  <span class="track-time">1:39</span>
+                </button>
+              </li>
+              <li>
+                <button class="track-btn" type="button" data-src="music/track10.mp3">
+                  <span class="track-num">10</span>
+                  <span class="track-title">So Go</span>
+                  <span class="track-time">2:34</span>
+                </button>
+              </li>
+              <li>
+                <button class="track-btn" type="button" data-src="music/track11.mp3">
+                  <span class="track-num">11</span>
+                  <span class="track-title">Andrey's song</span>
+                  <span class="track-time">2:22</span>
+                </button>
+              </li>
+              <li>
+                <button class="track-btn" type="button" data-src="music/track12.mp3">
+                  <span class="track-num">12</span>
+                  <span class="track-title">Mura Masa &amp; Ledbyher - Needja (Al Cabrawl Remix)</span>
+                  <span class="track-time">1:58</span>
+                </button>
+              </li>
+            </ol>
+          </section>
+
+          <audio id="audio" src="music/track1.mp3" preload="metadata"></audio>
         </div>
-
-        <div class="controls">
-          <button id="prevBtn" type="button" aria-label="Previous track">&#9664;</button>
-          <button id="playBtn" type="button">Play</button>
-          <button id="nextBtn" type="button" aria-label="Next track">&#9654;</button>
-        </div>
-
-        <div class="track-control">
-          <input type="range" id="trackSlider" aria-label="Track position" value="0" step="0.1" />
-        </div>
-
-        <div class="volume-control">
-          <label for="volumeSlider">Volume</label>
-          <input type="range" id="volumeSlider" min="0" max="1" step="0.01" value="1" />
-        </div>
-
-        <p id="nowPlaying">Now Playing: Anchor Ringing</p>
-
-        <audio id="audio" src="music/track1.mp3"></audio>
-        <canvas id="canvas"></canvas>
       </div>
     </main>
   </div>
@@ -71,127 +172,323 @@
     <p>Alexander Cabrales © 2026</p>
   </footer>
 <script>
-document.addEventListener("DOMContentLoaded", function () {
-  const audio = document.getElementById("audio");
-  const button = document.getElementById("playBtn");
-  const canvas = document.getElementById("canvas");
-  const ctx = canvas.getContext("2d");
-  const trackButtons = document.querySelectorAll(".track-btn");
-  const nowPlaying = document.getElementById("nowPlaying");
-  const volumeSlider = document.getElementById("volumeSlider");
-  canvas.width = window.innerWidth * 0.8;
-  canvas.height = 300;
-  let audioContext;
-  let analyser;
-  let source;
-  let dataArray;
-  let currentIndex = 0;
+(function () {
+  const SEEK_STEP = 5;    // seconds per arrow key press on the progress bar
+  const END_GAP = 0.25;   // stop seeks just short of the end so scrubbing while paused never skips ahead
+  const BARS = 28;
 
-  const trackSlider = document.getElementById("trackSlider");
+  const byId = (id) => document.getElementById(id);
+  const player = byId("player");
+  const audio = byId("audio");
+  const playBtn = byId("playBtn");
+  const slider = byId("trackSlider");
+  const volumeSlider = byId("volumeSlider");
+  const nowPlaying = byId("nowPlaying");
+  const playState = byId("playState");
+  const message = byId("playerMessage");
+  const trackList = byId("trackList");
+  const canvas = byId("canvas");
 
-  // Volume control
-  volumeSlider.addEventListener("input", (e) => {
-    audio.volume = e.target.value;
+  // Times in the list stand in for the real duration until the file's metadata loads.
+  const tracks = Array.from(trackList.querySelectorAll(".track-btn"), (button) => {
+    const [minutes, seconds] = button.querySelector(".track-time").textContent.split(":").map(Number);
+    return {
+      button,
+      src: button.dataset.src,
+      title: button.querySelector(".track-title").textContent,
+      seconds: minutes * 60 + seconds,
+    };
   });
 
-  // Auto advance to next track when song ends
-  audio.addEventListener("ended", () => {
-    currentIndex = (currentIndex + 1) % trackButtons.length;
-    loadTrack(currentIndex);
-  });
+  // iOS suspends Web Audio when the phone locks and ignores volume changes from pages,
+  // so there the <audio> element plays on its own, without the visualizer or volume slider.
+  const isIOS = /iP(hone|ad|od)/.test(navigator.userAgent) ||
+    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 
-  // Track slider - update max when metadata loads
-  audio.addEventListener("loadedmetadata", () => {
-    trackSlider.max = audio.duration;
-  });
+  let current = 0;
+  let scrubbing = false;
 
-  // Move slider as track plays
-  audio.addEventListener("timeupdate", () => {
-    trackSlider.value = audio.currentTime;
-  });
+  /* ---------- Display ---------- */
 
-  // Scrub when user moves slider
-  trackSlider.addEventListener("input", () => {
-    audio.currentTime = trackSlider.value;
-  });
-
-  function loadTrack(index) {
-    trackButtons.forEach(b => b.classList.remove("active-track"));
-    trackButtons[index].classList.add("active-track");
-    audio.src = trackButtons[index].dataset.src;
-    audio.load();
-    const label = trackButtons[index].textContent.replace(/^\d+\.\s*/, "");
-    nowPlaying.textContent = "Now Playing: " + label;
-
-    if (!audioContext) {
-      audioContext = new (window.AudioContext || window.webkitAudioContext)();
-      analyser = audioContext.createAnalyser();
-      source = audioContext.createMediaElementSource(audio);
-      source.connect(analyser);
-      analyser.connect(audioContext.destination);
-      analyser.fftSize = 256;
-      const bufferLength = analyser.frequencyBinCount;
-      dataArray = new Uint8Array(bufferLength);
-      animate();
-    }
-
-    audio.play();
-    button.textContent = "Pause";
+  function formatTime(seconds) {
+    const whole = Math.floor(seconds);
+    return Math.floor(whole / 60) + ":" + String(whole % 60).padStart(2, "0");
   }
 
-  // Track Switching via buttons
-  trackButtons.forEach((btn, index) => {
-    btn.addEventListener("click", () => {
-      currentIndex = index;
-      loadTrack(currentIndex);
+  function trackLength() {
+    return Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : tracks[current].seconds;
+  }
+
+  function fillSlider(input) {
+    input.style.setProperty("--fill", (input.value / input.max) * 100 + "%");
+  }
+
+  // Screen readers can re-announce a focused slider every time its text changes, so while
+  // it has focus the text only follows the listener's own moves (announce = true).
+  function showPosition(seconds, announce) {
+    slider.value = seconds;
+    fillSlider(slider);
+    byId("currentTime").textContent = formatTime(seconds);
+    if (announce || document.activeElement !== slider) {
+      slider.setAttribute("aria-valuetext", formatTime(seconds) + " of " + formatTime(trackLength()));
+    }
+  }
+
+  function showTrackInfo() {
+    byId("trackCount").textContent = "Track " + String(current + 1).padStart(2, "0") + "/" + tracks.length;
+    slider.max = trackLength();
+    byId("duration").textContent = formatTime(trackLength());
+    showPosition(audio.currentTime);
+  }
+
+  // Everything here is read from the <audio> element, so the controls can't drift from it.
+  function render() {
+    const playing = !audio.paused;
+    player.classList.toggle("is-playing", playing);
+    playBtn.setAttribute("aria-label", playing ? "Pause" : "Play");
+
+    if (audio.error) playState.textContent = "Error";
+    else if (playing) playState.textContent = audio.readyState < HTMLMediaElement.HAVE_FUTURE_DATA ? "Loading" : "Playing";
+    else playState.textContent = audio.currentTime > 0 ? "Paused" : "Stopped";
+
+    const text = audio.error ? "This track didn't load. Press Play to try again, or pick another." : "";
+    if (message.textContent !== text) message.textContent = text;
+
+    if ("mediaSession" in navigator) navigator.mediaSession.playbackState = playing ? "playing" : "paused";
+  }
+
+  /* ---------- Playback ---------- */
+
+  function play() {
+    if (audio.error) {
+      const resumeAt = audio.currentTime;
+      audio.load();
+      audio.currentTime = resumeAt;
+    }
+    connectVisualizer();
+    if ("mediaSession" in navigator) {
+      navigator.mediaSession.metadata = new MediaMetadata({ title: tracks[current].title, artist: "Al Cabrawl" });
+    }
+    audio.play().catch(render); // load failures also fire "error", handled below
+  }
+
+  function toggle() {
+    if (audio.paused) play();
+    else audio.pause();
+  }
+
+  function selectTrack(index) {
+    current = (index + tracks.length) % tracks.length;
+    scrubbing = false;
+    tracks.forEach(({ button }, i) => {
+      button.classList.toggle("active-track", i === current);
+      if (i === current) button.setAttribute("aria-current", "true");
+      else button.removeAttribute("aria-current");
     });
+    nowPlaying.textContent = tracks[current].title;
+    audio.src = tracks[current].src;
+    showTrackInfo();
+  }
+
+  function playTrack(index) {
+    selectTrack(index);
+    play();
+  }
+
+  function seek(seconds) {
+    scrubbing = false;
+    audio.currentTime = Math.min(Math.max(seconds, 0), trackLength() - END_GAP);
+    showPosition(audio.currentTime, true);
+  }
+
+  ["play", "playing", "pause", "waiting", "canplay", "seeked", "emptied"].forEach((type) => audio.addEventListener(type, render));
+  audio.addEventListener("play", startVisualizer);
+  audio.addEventListener("loadedmetadata", showTrackInfo);
+  audio.addEventListener("timeupdate", () => {
+    if (!scrubbing) showPosition(audio.currentTime);
+  });
+  audio.addEventListener("ended", () => playTrack(current + 1));
+  audio.addEventListener("error", () => {
+    audio.pause(); // a failed load leaves the element "playing" silence
+    render();
   });
 
-  document.getElementById("prevBtn").addEventListener("click", () => {
-    currentIndex = (currentIndex - 1 + trackButtons.length) % trackButtons.length;
-    loadTrack(currentIndex);
+  /* ---------- Mouse and touch ---------- */
+
+  playBtn.addEventListener("click", toggle);
+  byId("prevBtn").addEventListener("click", () => playTrack(current - 1));
+  byId("nextBtn").addEventListener("click", () => playTrack(current + 1));
+  tracks.forEach(({ button }, i) => {
+    button.addEventListener("click", () => (i === current ? toggle() : playTrack(i)));
   });
 
-  document.getElementById("nextBtn").addEventListener("click", () => {
-    currentIndex = (currentIndex + 1) % trackButtons.length;
-    loadTrack(currentIndex);
+  // Dragging previews the time; the seek happens on release.
+  slider.addEventListener("input", () => {
+    scrubbing = true;
+    showPosition(Number(slider.value), true);
+  });
+  slider.addEventListener("change", () => seek(Number(slider.value)));
+  slider.addEventListener("blur", () => {
+    if (scrubbing) seek(Number(slider.value));
   });
 
-  button.addEventListener("click", () => {
-    if (!audioContext) {
-      audioContext = new (window.AudioContext || window.webkitAudioContext)();
-      analyser = audioContext.createAnalyser();
-      source = audioContext.createMediaElementSource(audio);
-      source.connect(analyser);
-      analyser.connect(audioContext.destination);
-      analyser.fftSize = 256;
-      const bufferLength = analyser.frequencyBinCount;
-      dataArray = new Uint8Array(bufferLength);
-      animate();
+  function setVolume() {
+    audio.volume = Number(volumeSlider.value);
+    volumeSlider.setAttribute("aria-valuetext", Math.round(volumeSlider.value * 100) + "%");
+    fillSlider(volumeSlider);
+  }
+  volumeSlider.addEventListener("input", setVolume);
+
+  /* ---------- Keyboard ---------- */
+
+  // Space plays or pauses and the arrows change track, except that a slider keeps its arrows
+  // and a button reached with Tab keeps Space. After a mouse click the button still has focus,
+  // but Space should play or pause rather than press it again.
+  let lastUsedPointer = false;
+  let handledSpace = false;
+  document.addEventListener("pointerdown", () => { lastUsedPointer = true; }, true);
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Tab") lastUsedPointer = false;
+    if (event.ctrlKey || event.altKey || event.metaKey || event.shiftKey) return;
+
+    const isSpace = event.key === " ";
+    const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[event.key];
+    if (!isSpace && !step) return;
+
+    if (step && event.target === slider) {
+      event.preventDefault();
+      const forward = event.key === "ArrowRight" || event.key === "ArrowUp";
+      seek(audio.currentTime + (forward ? SEEK_STEP : -SEEK_STEP));
+      return;
     }
-    if (audio.paused) {
-      audio.play();
-      button.textContent = "Pause";
+    if (step && event.target === volumeSlider) return;
+    if (isSpace && event.target.closest("button") && !(lastUsedPointer && player.contains(event.target))) return;
+
+    event.preventDefault();
+    if (isSpace) handledSpace = true;
+    if (event.repeat) return;
+    if (isSpace) {
+      toggle();
     } else {
-      audio.pause();
-      button.textContent = "Play";
+      const focusInList = trackList.contains(document.activeElement);
+      playTrack(current + step);
+      if (focusInList) tracks[current].button.focus();
     }
   });
+
+  // Some browsers press a focused button when Space is released; skip that if it was handled above.
+  document.addEventListener("keyup", (event) => {
+    if (event.key === " " && handledSpace) {
+      event.preventDefault();
+      handledSpace = false;
+    }
+  });
+
+  // Lock screen, headset and media keys.
+  if ("mediaSession" in navigator) {
+    const actions = {
+      play,
+      pause: () => audio.pause(),
+      previoustrack: () => playTrack(current - 1),
+      nexttrack: () => playTrack(current + 1),
+      seekto: (details) => seek(details.seekTime),
+    };
+    Object.entries(actions).forEach(([name, handler]) => {
+      try {
+        navigator.mediaSession.setActionHandler(name, handler);
+      } catch (error) { /* this browser doesn't support the action */ }
+    });
+  }
+
+  /* ---------- Visualizer ---------- */
+
+  const showVisualizer = !isIOS && Boolean(window.AudioContext) &&
+    !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const ctx = canvas.getContext("2d");
+  const levels = new Array(BARS).fill(0);
+  let audioContext, analyser, bins, bandEdges, litFill;
+  let frame = 0;
+
+  // Created on the first play, because browsers only allow sound after a user action.
+  function connectVisualizer() {
+    if (audioContext) {
+      if (audioContext.state !== "running") audioContext.resume();
+      return;
+    }
+    if (!showVisualizer) return;
+
+    audioContext = new AudioContext();
+    analyser = audioContext.createAnalyser();
+    analyser.fftSize = 2048;
+    bins = new Uint8Array(analyser.frequencyBinCount);
+    audioContext.createMediaElementSource(audio).connect(analyser);
+    analyser.connect(audioContext.destination);
+
+    // Bars are spaced evenly by pitch, from 40 Hz to 14 kHz.
+    const hzPerBin = audioContext.sampleRate / analyser.fftSize;
+    bandEdges = Array.from({ length: BARS + 1 }, (_, i) => Math.round((40 * Math.pow(350, i / BARS)) / hzPerBin));
+  }
+
+  function drawBars() {
+    const { width, height } = canvas;
+    const scale = window.devicePixelRatio || 1;
+    const segment = Math.round(6 * scale);
+    const gap = Math.max(1, Math.round(2 * scale));
+    const slot = width / BARS;
+    ctx.clearRect(0, 0, width, height);
+    ctx.fillStyle = "#1c190a";
+    for (let i = 0; i < BARS; i++) ctx.fillRect(i * slot, 0, slot * 0.72, height);
+    ctx.fillStyle = litFill;
+    for (let i = 0; i < BARS; i++) {
+      const lit = Math.round((levels[i] * height) / segment) * segment;
+      ctx.fillRect(i * slot, height - lit, slot * 0.72, lit);
+    }
+    for (let y = height - segment; y > -segment; y -= segment) ctx.clearRect(0, y, width, gap);
+  }
 
   function animate() {
-    requestAnimationFrame(animate);
-    analyser.getByteFrequencyData(dataArray);
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    const barWidth = (canvas.width / dataArray.length) * 2;
-    let x = 0;
-    for (let i = 0; i < dataArray.length; i++) {
-      const barHeight = dataArray[i];
-      ctx.fillStyle = `rgb(${barHeight + 100}, ${Math.floor(barHeight * 0.6 + 80)}, 0)`;
-      ctx.fillRect(x, canvas.height - barHeight, barWidth, barHeight);
-      x += barWidth + 1;
+    const playing = !audio.paused;
+    let moving = false;
+    if (playing) analyser.getByteFrequencyData(bins);
+    for (let i = 0; i < BARS; i++) {
+      let peak = 0;
+      if (playing) {
+        const end = Math.max(bandEdges[i + 1], bandEdges[i] + 1);
+        for (let bin = bandEdges[i]; bin < end; bin++) peak = Math.max(peak, bins[bin]);
+      }
+      levels[i] = Math.max(peak / 255, levels[i] * 0.88);
+      if (levels[i] < 0.01) levels[i] = 0;
+      else moving = true;
     }
+    drawBars();
+    frame = playing || moving ? requestAnimationFrame(animate) : 0;
   }
-});
+
+  function startVisualizer() {
+    if (analyser && !frame) frame = requestAnimationFrame(animate);
+  }
+
+  byId("volumeControl").hidden = isIOS;
+  player.classList.toggle("no-visualizer", !showVisualizer);
+  if (showVisualizer) {
+    new ResizeObserver(() => {
+      const scale = window.devicePixelRatio || 1;
+      canvas.width = Math.round(canvas.clientWidth * scale);
+      canvas.height = Math.round(canvas.clientHeight * scale);
+      litFill = ctx.createLinearGradient(0, canvas.height, 0, 0);
+      litFill.addColorStop(0, "#b8a020");
+      litFill.addColorStop(1, "#ffe45c");
+      drawBars();
+    }).observe(canvas);
+  }
+
+  /* ---------- Start ---------- */
+
+  setVolume();
+  showTrackInfo();
+  render();
+})();
 </script>
 </body>
 </html>
