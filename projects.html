@@ -5,8 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Projects – Alexander Cabrales</title>
   <meta name="description" content="Projects by Alexander Cabrales: a SharePoint document management workflow, automated document indexing in Adobe Acrobat, a Windows quad boot, this website, and hands-on PC work." />
-  <link rel="stylesheet" href="assets/stylesheets/main.css?v=20261220" />
+  <link rel="stylesheet" href="assets/stylesheets/main.css?v=20261224" />
   <script src="js/navbar.js?v=20261220"></script>
+  <script src="js/github-projects.js?v=20261224" defer></script>
 </head>
 <body>
   <div class="site-wrapper">
@@ -62,7 +63,16 @@
 
       <section id="web">
         <h2>Other websites &amp; code</h2>
-        <ul class="cards">
+        <p>My public GitHub repositories, plus the first website I made.</p>
+        <!-- js/github-projects.js replaces the data-repo cards with live ones from GitHub.
+             They are what visitors see if GitHub or JavaScript is unavailable. -->
+        <ul class="cards" id="github-repos">
+          <li class="card" data-repo>
+            <h3>alexandercabrales.<wbr />github.<wbr />io</h3>
+            <p class="card-meta">HTML</p>
+            <p>The source code for this website, hosted on GitHub Pages.</p>
+            <p class="card-link"><a href="https://github.com/alexandercabrales/alexandercabrales.github.io" target="_blank" rel="noopener noreferrer" aria-label="Source on GitHub: alexandercabrales.github.io">Source on GitHub</a> <a href="https://alexandercabrales.com/" target="_blank" rel="noopener noreferrer" aria-label="Live site: alexandercabrales.github.io">Live site</a></p>
+          </li>
           <li class="card">
             <h3>Cabrales Critique</h3>
             <p class="card-meta">My first website</p>

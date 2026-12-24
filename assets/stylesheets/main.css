@@ -358,7 +358,7 @@ img {
 
 .content .cards > li {
   margin: 0;
-  padding-left: 0;
+  padding-left: 1.35em; /* matches .card; undoes the .content li indent */
 }
 
 .card {
@@ -401,6 +401,60 @@ img {
   margin: auto 0 0;
   padding-top: 0.75em;
   font-weight: 600;
+}
+
+.card-link a + a {
+  margin-left: 1em;
+}
+
+/* ========== GitHub cards (js/github-projects.js) ========== */
+#github-repos .card {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Stand-in with the same shape as a card: title, meta line, two lines of text, link. */
+.card-placeholder {
+  min-height: 11.5em;
+}
+
+.card-placeholder span {
+  width: 100%;
+  height: 0.8em;
+  margin-top: 0.8em;
+  border-radius: 4px;
+  background-color: var(--border);
+}
+
+.card-placeholder span:nth-child(1) {
+  width: 75%;
+  height: 1.1em;
+  margin-top: 0.2em;
+}
+
+.card-placeholder span:nth-child(2) {
+  width: 50%;
+}
+
+.card-placeholder span:nth-child(4) {
+  width: 85%;
+}
+
+.card-placeholder span:nth-child(5) {
+  width: 45%;
+  margin-top: auto;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .card-placeholder span {
+    animation: placeholder-pulse 1.4s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes placeholder-pulse {
+  to {
+    opacity: 0.45;
+  }
 }
 
 /* ========== Resume ========== */
