@@ -1,0 +1,6 @@
+.wrangler/
+node_modules/
+
+# Local secrets, if you ever create them
+.dev.vars*
+.env*
