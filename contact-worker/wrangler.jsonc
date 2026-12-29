@@ -3,7 +3,7 @@
   "main": "src/index.js",
   "compatibility_date": "2026-12-01",
 
-  // Served only from https://contact-worker.<your-subdomain>.workers.dev
+  // Served only from https://contact-worker.alexcabrales.workers.dev
   "workers_dev": true,
   "preview_urls": false,
 
@@ -24,7 +24,7 @@
     }
   ],
 
-  // Names only. Deploying fails until both are set with `npx wrangler secret put`.
+  // Names only. The first deploy must supply both with --secrets-file; see README.md.
   "secrets": {
     "required": ["TURNSTILE_SECRET", "DESTINATION_EMAIL"]
   },
