@@ -65,7 +65,24 @@
   });
 
   // ---------- Spam check (Turnstile) ----------
+  // Turnstile retries these errors by itself: failed or timed out checks, and loading trouble.
+  const RETRIED_ERRORS = /^(300|600|1106|2005)/;
   let widgetId;
+  let isWaiting = false; // the visitor tried to send before the spam check passed
+
+  function setSpamCheckError(text) {
+    if (spamCheckError.textContent !== text) spamCheckError.textContent = text;
+    if (isWaiting) explainWaiting();
+  }
+
+  function explainWaiting() {
+    setStatus(
+      spamCheckError.textContent
+        ? "Your message wasn't sent because the spam check hasn't passed."
+        : "Finish the spam check above, then send your message again.",
+      true
+    );
+  }
 
   // Turnstile's script in contact.html calls this when it is ready.
   window.onSpamCheckReady = () => {
@@ -76,17 +93,24 @@
       size: spamCheck.clientWidth < 300 ? "compact" : "flexible",
       "response-field": false,
       callback: () => {
-        spamCheckError.textContent = "";
+        setSpamCheckError("");
+        if (isWaiting) setStatus("The spam check passed. You can send your message now.");
+        isWaiting = false;
       },
-      "error-callback": () => {
-        spamCheckError.textContent = "The spam check couldn't run. Copy your message, then reload the page to try again.";
+      // A retry is asking the visitor to tick the box, so the last error no longer applies.
+      "before-interactive-callback": () => setSpamCheckError(""),
+      "error-callback": (code) => {
+        setSpamCheckError(
+          RETRIED_ERRORS.test(code)
+            ? "The spam check didn't pass. It will try again in a few seconds. If it keeps failing, try another browser."
+            : "The spam check couldn't run. Copy your message, then reload the page to try again."
+        );
       },
     });
   };
 
   document.getElementById("turnstile-script").addEventListener("error", () => {
-    spamCheckError.textContent =
-      "The spam check didn't load, so this form can't send. An ad blocker may be stopping it.";
+    setSpamCheckError("The spam check didn't load, so this form can't send. An ad blocker may be stopping it.");
   });
 
   function getToken() {
@@ -143,17 +167,13 @@
     event.preventDefault();
     if (sending) return;
     setStatus("");
+    isWaiting = false;
     if (!validate()) return;
 
     const token = getToken();
     if (!token) {
-      const isBroken = spamCheckError.textContent !== "";
-      setStatus(
-        isBroken
-          ? "Your message wasn't sent because the spam check isn't working."
-          : "Finish the spam check above, then send your message again.",
-        true
-      );
+      isWaiting = true;
+      explainWaiting();
       return;
     }
 
