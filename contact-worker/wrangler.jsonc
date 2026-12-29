@@ -1,0 +1,33 @@
+{
+  "name": "contact-worker",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+
+  // Served only from https://contact-worker.alexcabrales.workers.dev
+  "workers_dev": true,
+  "preview_urls": false,
+
+  // The destination address is a secret, so it is not listed here. The sender is locked instead.
+  "send_email": [
+    {
+      "name": "EMAIL",
+      "allowed_sender_addresses": ["contact@cabralescritique.com"]
+    }
+  ],
+
+  // Five tries a minute per visitor.
+  "ratelimits": [
+    {
+      "name": "RATE_LIMITER",
+      "namespace_id": "1001",
+      "simple": { "limit": 5, "period": 60 }
+    }
+  ],
+
+  // Names only. The first deploy must supply both with --secrets-file; see README.md.
+  "secrets": {
+    "required": ["TURNSTILE_SECRET", "DESTINATION_EMAIL"]
+  },
+
+  "observability": { "enabled": true }
+}

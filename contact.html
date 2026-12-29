@@ -4,9 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Contact – Alexander Cabrales</title>
-  <meta name="description" content="How to reach Alexander Cabrales: email, LinkedIn, GitHub, resume and music." />
-  <link rel="stylesheet" href="assets/stylesheets/main.css?v=20261224" />
+  <meta name="description" content="Send Alexander Cabrales a message, or find him on LinkedIn and GitHub." />
+  <link rel="stylesheet" href="assets/stylesheets/main.css?v=20261228" />
   <script src="js/navbar.js?v=20261220"></script>
+  <script src="js/contact-form.js?v=20261228" defer></script>
+  <script id="turnstile-script" src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&amp;onload=onSpamCheckReady" defer></script>
 </head>
 <body>
   <div class="site-wrapper">
@@ -32,12 +34,54 @@
     </section>
     <main class="container content">
       <section id="reach-me">
-        <p class="lead">Any questions, advice, and criticisms are all welcome. Email is the best way to reach me.</p>
-        <div class="actions">
-          <a class="button" href="mailto:alexcabrales@rocketmail.com">alexcabrales@rocketmail.com</a>
-          <a class="button button-secondary" href="https://www.linkedin.com/in/alexander-cabrales-9723b5400/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        </div>
+        <p class="lead">Any questions, advice, and criticisms are all welcome. Send me a message and I'll reply by email.</p>
         <p class="card-meta">Based in Fremont, California.</p>
+
+        <!-- The action is the address of the Worker in contact-worker/. -->
+        <form class="contact-form" id="contact-form" action="https://contact-worker.alexcabrales.workers.dev" method="post" novalidate>
+          <p class="card-meta">All fields are required.</p>
+          <div class="field">
+            <label for="contact-name">Name</label>
+            <input id="contact-name" name="name" type="text" autocomplete="name" required aria-describedby="contact-name-error" />
+            <p class="field-error" id="contact-name-error"></p>
+          </div>
+          <div class="field">
+            <label for="contact-email">Email</label>
+            <input id="contact-email" name="email" type="email" autocomplete="email" required aria-describedby="contact-email-error" />
+            <p class="field-error" id="contact-email-error"></p>
+          </div>
+          <div class="field">
+            <label for="contact-message">Message</label>
+            <textarea id="contact-message" name="message" rows="7" required aria-describedby="contact-message-error"></textarea>
+            <p class="field-error" id="contact-message-error"></p>
+          </div>
+          <!-- Hidden from people. Bots that fill it in are ignored. -->
+          <div class="field-extra" aria-hidden="true">
+            <label for="contact-website">Leave this empty</label>
+            <input id="contact-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+          </div>
+          <div class="field">
+            <div class="spam-check" id="spam-check" data-sitekey="0x4AAAAAAHG0RqASoHfTW_Y6"></div>
+            <p class="field-error" id="spam-check-error" role="status"></p>
+          </div>
+          <div class="field">
+            <button class="button" id="contact-submit" type="submit" disabled>Send message</button>
+            <p class="form-status" id="contact-status" role="status"></p>
+          </div>
+          <p class="card-meta">Trouble with the form? <a href="https://www.linkedin.com/in/alexander-cabrales-9723b5400/" target="_blank" rel="noopener noreferrer">Message me on LinkedIn</a>.</p>
+        </form>
+
+        <div class="card form-success" id="contact-success" tabindex="-1" hidden>
+          <h2>Message sent</h2>
+          <p>Thanks for writing. I'll reply to <strong id="contact-reply-to"></strong>.</p>
+          <div class="actions">
+            <button class="button button-secondary" id="contact-again" type="button">Send another message</button>
+          </div>
+        </div>
+
+        <noscript>
+          <p>The contact form needs JavaScript. You can <a href="https://www.linkedin.com/in/alexander-cabrales-9723b5400/" target="_blank" rel="noopener noreferrer">message me on LinkedIn</a> instead.</p>
+        </noscript>
       </section>
 
       <section id="links">
