@@ -33,4 +33,3 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Scope
 - Website files: root .html pages, assets/, js/, music/. The contact form's Worker: contact-worker/.
-- Leave Python/, C++ Labs/, batchfiles/, Adobe Acrobat Pro Scripts/ alone unless asked.
