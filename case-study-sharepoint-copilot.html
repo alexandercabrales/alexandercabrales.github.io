@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SharePoint Ready for Copilot – Alexander Cabrales</title>
+  <meta name="description" content="Case study in progress by Alexander Cabrales: preparing documents in SharePoint with OCR, metadata and consistent file names so Microsoft 365 Copilot can help people find information." />
+  <link rel="stylesheet" href="assets/stylesheets/main.css?v=20261229" />
+  <script src="js/navbar.js?v=20261220"></script>
+</head>
+<body>
+  <div class="site-wrapper">
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="site-name" href="index.html">Alexander Cabrales</a>
+        <nav id="navbar" aria-label="Main">
+          <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">&#9776;</button>
+          <ul class="nav-links" id="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="projects.html" aria-current="true">Projects</a></li>
+            <li><a href="resume.html">Resume</a></li>
+            <li><a href="music.html">Music</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <section id="showcase">
+      <div class="container">
+        <h1>SharePoint Ready for Copilot</h1>
+      </div>
+    </section>
+    <main class="container content case-study">
+      <section id="overview" aria-label="Overview">
+        <p class="card-meta"><span class="status status-progress">In progress</span> Case study · Legal operations · SharePoint, Microsoft 365 Copilot, OCR</p>
+        <p class="lead">I'm getting company documents ready in SharePoint so people can find information across them by asking Microsoft 365 Copilot. A pilot is underway, and its goal is to help lawyers review leases faster.</p>
+      </section>
+
+      <section id="problem">
+        <h2>The problem</h2>
+        <p>I work for a national retailer, where a question about several leases means opening them one by one. Copilot could work across them at once, but only if the files are ready: it needs text it can read and a reliable way to tell one lease from another.</p>
+      </section>
+
+      <section id="role">
+        <h2>My role</h2>
+        <p>I work in Legal Operations, with a focus on backend, scripting and automation work. On this project I handle the documentation, the SharePoint backend setup, the metadata, the file naming standard and OCR for PDFs, and I track the pilot.</p>
+      </section>
+
+      <section id="built">
+        <h2>What I'm building, and why the setup matters</h2>
+        <p>Copilot is the part people see. The setup behind it is what helps it find the right leases:</p>
+        <ul>
+          <li><strong>OCR</strong> turns a scanned page into text that can be searched.</li>
+          <li><strong>Metadata</strong> labels each file, so its details don't depend on someone opening it.</li>
+          <li><strong>A file naming standard</strong> gives every file a consistent, recognizable name.</li>
+        </ul>
+        <figure class="diagram">
+          <h3>From a stored file to a checked answer</h3>
+          <ol class="flow">
+            <li>Lease PDFs</li>
+            <li class="flow-key"><strong>Setup</strong><br />OCR, metadata and consistent file names</li>
+            <li>Organized in SharePoint</li>
+            <li>A lawyer asks Copilot across several leases</li>
+            <li class="flow-key"><strong>Check</strong><br />The lawyer confirms the answer in the lease</li>
+          </ol>
+          <figcaption>The workflow the pilot is working toward. My work is the setup and the SharePoint side.</figcaption>
+        </figure>
+      </section>
+
+      <section id="use-case">
+        <h2>The main use case: lease review</h2>
+        <p>The aim is for lawyers to review leases faster and work across several at once. They could compare a clause, list upcoming deadline dates or find which leases contain certain language.</p>
+        <div class="card">
+          <h3>Simplified example</h3>
+          <p class="card-meta">Made-up questions, not real ones from work</p>
+          <ul>
+            <li>“Compare the repair clause in Lease A, Lease B and Lease C.”</li>
+            <li>“List the upcoming notice deadlines in these leases, earliest first.”</li>
+            <li>“Which of these leases mention outdoor signs?”</li>
+          </ul>
+        </div>
+        <p><strong>Copilot is meant to speed up the first pass, not to have the last word.</strong> Lawyers check every answer against the lease itself.</p>
+      </section>
+
+      <section id="hard-part">
+        <h2>The hard part</h2>
+        <p>Older PDFs are often not searchable yet, which is a common challenge with older documents. Until a scanned file goes through OCR, its text can't be searched.</p>
+        <p>I'm working out how to automate OCR in bulk with the tools already available, without relying on premium software or extra paid services. I'm testing a tool I already know from my <a href="case-study-lease-automation.html">lease PDF automation</a>: Acrobat's Action Wizard.</p>
+      </section>
+
+      <section id="status">
+        <h2>Where it stands and what's next</h2>
+        <ul class="cards">
+          <li class="card">
+            <h3>Done</h3>
+            <ul>
+              <li>Documentation</li>
+              <li>SharePoint backend setup</li>
+              <li>Metadata</li>
+              <li>File naming standard</li>
+            </ul>
+          </li>
+          <li class="card">
+            <h3>Testing now</h3>
+            <ul>
+              <li>The Copilot pilot, which I'm tracking</li>
+              <li>Bulk OCR with Acrobat's Action Wizard, before rollout</li>
+            </ul>
+          </li>
+          <li class="card">
+            <h3>Planned, not built</h3>
+            <ul>
+              <li>AI agents</li>
+              <li>Automated workflows</li>
+            </ul>
+          </li>
+        </ul>
+        <p>Faster lease review is the goal of the pilot, not a proven result. This project builds on my earlier one: the same clean, searchable leases that help people today are what make Copilot useful next.</p>
+        <div class="actions">
+          <a class="button" href="case-study-website.html">Next: Building this website</a>
+          <a class="button button-secondary" href="projects.html">All projects</a>
+        </div>
+      </section>
+    </main>
+  </div>
+  <footer class="site-footer">
+    <p>Alexander Cabrales © 2026</p>
+  </footer>
+</body>
+</html>

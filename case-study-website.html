@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Building This Website – Alexander Cabrales</title>
+  <meta name="description" content="Case study by Alexander Cabrales: how a hand-written 2018 site became a feature-rich static site on free hosting, upgraded with AI." />
+  <link rel="stylesheet" href="assets/stylesheets/main.css?v=20261229" />
+  <script src="js/navbar.js?v=20261220"></script>
+</head>
+<body>
+  <div class="site-wrapper">
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="site-name" href="index.html">Alexander Cabrales</a>
+        <nav id="navbar" aria-label="Main">
+          <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">&#9776;</button>
+          <ul class="nav-links" id="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="projects.html" aria-current="true">Projects</a></li>
+            <li><a href="resume.html">Resume</a></li>
+            <li><a href="music.html">Music</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <section id="showcase">
+      <div class="container">
+        <h1>Building This Website</h1>
+      </div>
+    </section>
+    <main class="container content case-study">
+      <section id="overview" aria-label="Overview">
+        <p class="card-meta"><span class="status">Live</span> Case study · Personal project · HTML, CSS, JavaScript, GitHub Pages, Claude</p>
+        <p class="lead">I built the first version of this site by hand, without AI, out of a passion for tech and coding. I'm now upgrading it with AI, and it has become my most complex project: a feature-rich site that runs on free hosting.</p>
+      </section>
+
+      <section id="before-after">
+        <h2>Then and now</h2>
+        <div class="compare">
+          <figure>
+            <img src="assets/images/case-study-website-2018.webp" alt="The projects page in 2018: a dark navigation bar above a large photo banner, then a plain bulleted list of computers." width="1200" height="840" />
+            <figcaption>2018: the projects page, hand-written in HTML and CSS.</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/images/case-study-website-2026.webp" alt="The projects page in 2026: a slim white header with a gold line, a clear title and project cards in a grid." width="1200" height="840" />
+            <figcaption>2026: the same page after the rebuild with AI.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section id="problem">
+        <h2>The problem</h2>
+        <p>I wanted a site with real features at a very low cost. By 2026 the site had also grown to 11 pages, each with its own block of styles, so a design change meant editing page after page.</p>
+      </section>
+
+      <section id="history">
+        <h2>How it changed</h2>
+        <table class="table">
+          <thead>
+            <tr><th scope="col">When</th><th scope="col">What changed</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">2018</th><td>First commit in March. By the end of the year, nine hand-written pages.</td></tr>
+            <tr><th scope="row">June 2025</th><td>A music page, and one shared menu with a mobile version.</td></tr>
+            <tr><th scope="row">February 2026</th><td>An audio player with a visualizer.</td></tr>
+            <tr><th scope="row">December 2026</th><td>A rebuild with Claude: 11 pages merged into 5, one stylesheet and an accessible menu, then the features below.</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="built">
+        <h2>What it does today</h2>
+        <ul>
+          <li><strong>Music player.</strong> The <a href="music.html">music page</a> looks like a sampler and works with a mouse, touch or keyboard.</li>
+          <li><strong>Live GitHub cards.</strong> The <a href="projects.html#web">projects page</a> loads my public repos from GitHub and falls back to saved cards if GitHub doesn't answer.</li>
+          <li><strong>Contact form.</strong> A static page can't send email, so the <a href="contact.html">form</a> passes each message to a small Cloudflare Worker that checks for spam and emails it to me.</li>
+          <li><strong>Working old links.</strong> Addresses from before the merge redirect to the right section.</li>
+        </ul>
+      </section>
+
+      <section id="hard-part">
+        <h2>The hard part: features on a small budget</h2>
+        <p>I kept costs low with static pages, free GitHub Pages hosting, self-teaching, AI and resourcefulness. The site is plain HTML, CSS and JavaScript, with no framework and no build step, so GitHub Pages can serve the files as they are. Hosting is free, so my only costs are the domain name and a $20-a-month Claude subscription that I use to build and improve the site.</p>
+      </section>
+
+      <section id="role">
+        <h2>My role when I work with AI</h2>
+        <p>Claude does most of the coding now. The planning and the decisions stay with me:</p>
+        <ul>
+          <li><strong>I choose the goals.</strong> I plan each one carefully and methodically, so that it gets built correctly.</li>
+          <li><strong>I set the limits.</strong> Written rules in the repo cover things like working on a branch, keeping secrets out of the code and leaving the domain file alone.</li>
+          <li><strong>I review and test.</strong> I preview each change before it goes live.</li>
+          <li><strong>I decide what ships.</strong> Nothing is published until I merge it.</li>
+        </ul>
+      </section>
+
+      <section id="next">
+        <h2>Where it stands and what's next</h2>
+        <p>The site is live, and I'm still upgrading it the same way: one goal, one branch and one review at a time.</p>
+        <p>Next, I plan to have the music player show artwork for each song.</p>
+        <div class="actions">
+          <a class="button" href="https://github.com/alexandercabrales/alexandercabrales.github.io" target="_blank" rel="noopener noreferrer">Source on GitHub</a>
+          <a class="button button-secondary" href="projects.html">All projects</a>
+        </div>
+      </section>
+    </main>
+  </div>
+  <footer class="site-footer">
+    <p>Alexander Cabrales © 2026</p>
+  </footer>
+</body>
+</html>

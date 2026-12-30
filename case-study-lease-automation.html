@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lease PDF Automation – Alexander Cabrales</title>
+  <meta name="description" content="Case study by Alexander Cabrales: two Acrobat scripts and OCR that cut lease PDF preparation from about 45–60 minutes to about 10–15 and make every lease searchable." />
+  <link rel="stylesheet" href="assets/stylesheets/main.css?v=20261229" />
+  <script src="js/navbar.js?v=20261220"></script>
+</head>
+<body>
+  <div class="site-wrapper">
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="site-name" href="index.html">Alexander Cabrales</a>
+        <nav id="navbar" aria-label="Main">
+          <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">&#9776;</button>
+          <ul class="nav-links" id="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="projects.html" aria-current="true">Projects</a></li>
+            <li><a href="resume.html">Resume</a></li>
+            <li><a href="music.html">Music</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <section id="showcase">
+      <div class="container">
+        <h1>Lease PDF Automation</h1>
+      </div>
+    </section>
+    <main class="container content case-study">
+      <section id="overview" aria-label="Overview">
+        <p class="card-meta"><span class="status">In use at work</span> Case study · Legal operations · JavaScript, Adobe Acrobat Action Wizard, OCR</p>
+        <p class="lead">My department used to add bookmarks to lease PDFs entirely by hand, so I automated the setup with two scripts and text recognition (OCR) in Adobe Acrobat. Preparing a lease now takes about 10–&NoBreak;15 minutes instead of about 45–&NoBreak;60, and finding a clause or date takes seconds.</p>
+      </section>
+
+      <section id="results" class="results">
+        <h2>It saves time twice</h2>
+        <p class="results-headline">Roughly 5–&NoBreak;8 hours of preparation time saved per month</p>
+        <p>The first saving comes when each lease is prepared. The second comes every time someone uses it.</p>
+        <table class="table">
+          <thead>
+            <tr><th scope="col">Task</th><th scope="col">Before</th><th scope="col">Now</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Prepare a lease with bookmarks and the Doc ID field</th><td>About 45–&NoBreak;60 minutes</td><td>About 10–&NoBreak;15 minutes (about 75% less)</td></tr>
+            <tr><th scope="row">Leases prepared per hour</th><td>About 1</td><td>About 4–&NoBreak;5</td></tr>
+            <tr><th scope="row">Find a clause or date</th><td>About 10–&NoBreak;15 minutes by hand</td><td>Seconds</td></tr>
+          </tbody>
+        </table>
+        <p>I set up about 9–&NoBreak;10 leases a month this way at the moment. All figures are my own estimates.</p>
+      </section>
+
+      <section id="problem">
+        <h2>The problem</h2>
+        <p>I work for a national retailer. Every bookmark in a lease PDF was added by hand, which made preparing a lease slow. Using one was slow too: finding a single clause in a long lease could mean reading page by page.</p>
+      </section>
+
+      <section id="role">
+        <h2>My role</h2>
+        <p>I work in Legal Operations, with a focus on backend, scripting and automation work. I also handle the paper side, such as printing 100–&NoBreak;200 page leases on watermarked paper, so I know the process from paper to automation.</p>
+      </section>
+
+      <section id="built">
+        <h2>What I built</h2>
+        <p>The leases are PDFs, so I built the whole workflow inside Adobe Acrobat. Its Action Wizard runs three things for me:</p>
+        <ul>
+          <li><strong>A bookmark script.</strong> Acrobat JavaScript that creates bookmarks the same rule-based way every time: articles in order, then exhibits. I wrote it with help from Copilot, then tested it myself before putting it to use at work.</li>
+          <li><strong>A Doc ID script.</strong> Acrobat JavaScript that adds a form field to the page, where I enter the Doc ID that matches the lease to our internal records.</li>
+          <li><strong>OCR.</strong> Text recognition that makes scanned leases searchable.</li>
+        </ul>
+        <p>The scripts don't do everything. They create the bookmarks without page links, so I link each one to its page by hand. Every lease is different, so I also adjust some bookmarks to match its sections and exhibits.</p>
+        <figure class="diagram">
+          <h3>Before</h3>
+          <ol class="flow">
+            <li>Lease PDF</li>
+            <li>Add every bookmark by hand</li>
+            <li>Read page by page to find a clause</li>
+          </ol>
+          <h3>Now</h3>
+          <ol class="flow">
+            <li>Lease PDF</li>
+            <li class="flow-key"><strong>Action Wizard</strong><br />Bookmark script, Doc ID script and OCR</li>
+            <li>I enter the Doc ID, then link and adjust bookmarks</li>
+            <li>Jump to a section or search for a clause</li>
+          </ol>
+          <figcaption>How a lease was prepared and used before, and how it works now.</figcaption>
+        </figure>
+      </section>
+
+      <section id="benefits">
+        <h2>Who it helps</h2>
+        <p>Bookmarks jump straight to a section or exhibit, and search finds lease language and deadline dates. Four departments benefit:</p>
+        <table class="table">
+          <thead>
+            <tr><th scope="col">Department</th><th scope="col">What they can find faster</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Property Management</th><td>Lease terms, responsibilities and notice deadlines</td></tr>
+            <tr><th scope="row">Construction</th><td>Work requirements, exhibits and construction dates</td></tr>
+            <tr><th scope="row">Real Estate</th><td>Key terms, renewal options and expiration dates</td></tr>
+            <tr><th scope="row">Real Estate Law</th><td>Exact clauses, amendments and legal deadlines</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="hard-parts">
+        <h2>The hard parts</h2>
+        <h3>Choosing rules over scanning</h3>
+        <p>I had two designs to choose from: fixed, rule-based bookmarks, or a script that scans the document and names the bookmarks itself. Scanning sounds more advanced, but rule-based was a deliberate engineering decision: it gave the most accurate bookmarks and left only minor fixes.</p>
+        <h3>Getting both scripts to run together</h3>
+        <p>Running both scripts in one Action Wizard workflow took testing. I adjusted the form field's position and some of the actions until they worked together.</p>
+      </section>
+
+      <section id="next">
+        <h2>Where it stands and what's next</h2>
+        <p>The workflow is finished and in use at work. The same clean, searchable leases that help people today are also what make Copilot useful next, and that is the project I'm working on now.</p>
+        <div class="actions">
+          <a class="button" href="case-study-sharepoint-copilot.html">Next: SharePoint ready for Copilot</a>
+          <a class="button button-secondary" href="projects.html">All projects</a>
+        </div>
+      </section>
+    </main>
+  </div>
+  <footer class="site-footer">
+    <p>Alexander Cabrales © 2026</p>
+  </footer>
+</body>
+</html>

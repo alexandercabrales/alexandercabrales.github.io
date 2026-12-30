@@ -11,6 +11,7 @@
   --gold-light: #cbb23a; /* gold hover */
   --on-gold: #141414;    /* 7.1:1 on --gold */
   --gold-ink: #7a6300;   /* gold links and focus rings: 5.6:1 on --bg */
+  --gold-tint: #f8f3dc;  /* highlight background; pair with --ink or --text */
   --error: #a32a1c;      /* form errors: 6.9:1 on --bg */
   --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --radius: 8px;
@@ -194,7 +195,7 @@ img {
   color: var(--ink);
 }
 
-.nav-links a[aria-current="page"] {
+.nav-links a[aria-current] {
   color: var(--ink);
   font-weight: 600;
   box-shadow: inset 0 -3px 0 var(--gold);
@@ -242,7 +243,7 @@ img {
     padding-bottom: 0.25em;
   }
 
-  .nav-links a[aria-current="page"] {
+  .nav-links a[aria-current] {
     box-shadow: inset 3px 0 0 var(--gold);
   }
 }
@@ -409,6 +410,167 @@ img {
 
 .card-link a + a {
   margin-left: 1em;
+}
+
+/* ========== Case studies ========== */
+.case-study section + section {
+  margin-top: 2.75em;
+}
+
+.case-study > section > ul:not(.cards) {
+  max-width: 68ch;
+}
+
+.case-study > section > .card-meta {
+  max-width: none;
+}
+
+.status {
+  display: inline-block;
+  margin-right: 0.5em;
+  padding: 0.1em 0.7em;
+  border: 2px solid var(--gold);
+  border-radius: 999px;
+  background-color: var(--gold);
+  color: var(--on-gold);
+  font-weight: 600;
+}
+
+/* Outlined, so work that isn't finished doesn't look finished. */
+.status-progress {
+  background-color: transparent;
+  color: var(--ink);
+}
+
+/* Highlighted box with the headline results. */
+.results {
+  padding: 1.35em;
+  border: 1px solid var(--gold);
+  border-left-width: 6px;
+  border-radius: 10px;
+  background-color: var(--gold-tint);
+}
+
+.content .results > .results-headline {
+  margin: 0.25em 0 0.5em;
+  color: var(--ink);
+  font-size: 1.35em;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.table {
+  width: 100%;
+  margin: 1em 0;
+  border-collapse: collapse;
+}
+
+.table th,
+.table td {
+  padding: 0.6em 0.75em 0.6em 0;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.table th {
+  color: var(--ink);
+}
+
+.table thead th {
+  border-bottom: 2px solid var(--gold);
+}
+
+.results .table th,
+.results .table td {
+  border-bottom-color: var(--gold);
+}
+
+/* Workflow diagram: steps run down on phones and across on wider screens. */
+.diagram {
+  margin-top: 1.5em;
+  padding: 1.25em 1.35em;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background-color: var(--surface);
+}
+
+.content .diagram h3:first-child {
+  margin-top: 0;
+}
+
+.diagram figcaption,
+.compare figcaption {
+  margin-top: 1em;
+  color: var(--muted);
+  font-size: 0.875em;
+}
+
+.flow {
+  display: grid;
+  gap: 2em;
+  margin-top: 0.75em;
+  list-style: none;
+}
+
+.content .flow > li {
+  position: relative;
+  margin: 0;
+  padding: 0.75em 0.9em;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background-color: var(--bg);
+  line-height: 1.4;
+}
+
+.content .flow > .flow-key {
+  border: 2px solid var(--gold);
+  background-color: var(--gold-tint);
+}
+
+.flow > li + li::before {
+  content: "\2193";
+  content: "\2193" / ""; /* decorative: not read aloud */
+  position: absolute;
+  top: -1.75em;
+  left: 0;
+  width: 100%;
+  color: var(--gold-ink);
+  font-weight: 700;
+  text-align: center;
+}
+
+@media (min-width: 769px) {
+  .flow {
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+  }
+
+  .flow > li + li::before {
+    content: "\2192";
+    content: "\2192" / "";
+    top: calc(50% - 0.7em);
+    left: -2em;
+    width: 2em;
+  }
+}
+
+/* Before and after pictures, side by side when there is room. */
+.compare {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5em;
+  margin-top: 1em;
+}
+
+.compare img {
+  width: 100%;
+  margin-top: 0;
+  border: 1px solid var(--border-strong);
+}
+
+.compare figcaption {
+  margin-top: 0.6em;
 }
 
 /* ========== Contact form (js/contact-form.js) ========== */
